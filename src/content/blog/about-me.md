@@ -6,7 +6,7 @@ author: Thaiminh2022
 tags: ["About", "me", "thaiminh2022"]
 ---
 
-# Hi there, I'm Hồ Quốc Thái - aka Thaiminh2022
+## Hi there, I'm Hồ Quốc Thái — aka Thaiminh2022
 
 <img width="30px" src="https://media.tenor.com/images/3b388fe03da271d2674faf85eb7c3fcd/tenor.gif" alt="Waving hand" />
 

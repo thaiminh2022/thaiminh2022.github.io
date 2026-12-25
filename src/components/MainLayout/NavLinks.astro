@@ -1,22 +1,48 @@
 ---
-function generateLink(name: string, link: string) {
-  return { name, link };
+interface Props {
+  mobile?: boolean;
 }
 
+const { mobile = false } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
 const links = [
-  generateLink("Home", "/"),
-  generateLink("About", "/blog/about-me"),
-  generateLink("Blog", "/blog"),
-  generateLink("Tags", "/tags"),
+  { name: "Home", link: "/" },
+  { name: "Blog", link: "/blog" },
+  { name: "Tags", link: "/tags" },
+  { name: "About", link: "/blog/about-me" },
 ];
+
+function isActive(link: string) {
+  if (link === "/") return pathname === "/";
+  if (link === "/blog") {
+    return pathname === "/blog" || (pathname.startsWith("/blog/") && pathname !== "/blog/about-me");
+  }
+  return pathname === link || pathname.startsWith(`${link}/`);
+}
 ---
 
 {
-  links.map(({ name, link }) => (
-    <li class="hover-underline-animation p-3 text-right md:p-0">
-      <a href={`${link}`} class="uppercase">
-        {name}
-      </a>
-    </li>
-  ))
+  links.map(({ name, link }) => {
+    const active = isActive(link);
+    return (
+      <li>
+        <a
+          href={link}
+          aria-current={active ? "page" : undefined}
+          class:list={[
+            "inline-flex items-center rounded-lg font-medium transition-colors",
+            mobile
+              ? "w-full px-3 py-2.5 text-base"
+              : "min-h-9 px-3 py-1.5 text-sm",
+            active
+              ? "bg-overlay-light text-love-light dark:bg-overlay-dark dark:text-rose-dark font-semibold"
+              : "text-subtle-light hover:bg-overlay-light/70 hover:text-text-light dark:text-subtle-dark dark:hover:bg-overlay-dark/70 dark:hover:text-text-dark",
+          ]}
+        >
+          {name}
+        </a>
+      </li>
+    );
+  })
 }

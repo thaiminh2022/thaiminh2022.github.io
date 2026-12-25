@@ -6,8 +6,6 @@ author: Thaiminh2022
 tags: ["godot", "devlog", "procedural-generation", "shaders", "gamedev"]
 ---
 
-# Cauldron Master — Devlog #1: I Tried to Make Cliffs and Made Grass Walls Instead
-
 I'm making a 3D horde-survival game in Godot 4.8 called **Cauldron Master**. You spawn at a cauldron, run out across the map collecting materials while a pile of monsters chases you, and sprint back to the cauldron to craft better weapons.
 
 Naturally, before adding a player, a cauldron, or a single monster, I spent all my time fighting the ground.

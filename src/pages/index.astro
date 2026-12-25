@@ -7,31 +7,59 @@ import BlogPosts from "@components/Blog/BlogPosts.astro";
 <MainLayout title="Home">
   <article class="flex flex-col gap-y-5">
     <h1 class="text-4xl font-bold text-rose-light dark:text-rose-dark">
-      Hello <span class="underline"> My Friends</span>
+      Hello <span class="underline">My Friends</span>
     </h1>
     <div class="text-xl">
-      <h2 class="font-bold">I'm a High School student from Vietnam.</h2>
-      <ul class="list-inside list-disc">
+      <h2 class="font-bold">
+        I'm a third-year Software Development student from Vietnam.
+      </h2>
+      <ul class="mt-2 list-inside list-disc space-y-1">
         <li>
-          I’m currently working on game development technologies like Godot, C#,
-          Bevy, etc
+          Diving deep into 3D game development (Godot, Bevy, C++/DirectX, and
+          everything around it)
         </li>
         <li>
-          I’m currently learning everything about Frontend or Web development in
-          general
+          Also learning Traditional Chinese (繁體中文) on the side
         </li>
         <li>
-          Future Goals: Fully learn the violin, make a game and retired for
-          life.
+          Future Goals: Learn 3D modeling, make a game, and retire for life.
         </li>
         <li>Fun Fact: I have been coding since grade 5.</li>
-        <li>Instrument I enjoy: Piano, Violin.</li>
-        <li>Game I play: League of Legends.</li>
+        <li>Instruments I enjoy: Piano, Violin.</li>
+        <li>
+          Games I play: Check out my{" "}
+          <a
+            href="https://steamcommunity.com/profiles/76561198840684745/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-pine-light underline underline-offset-4 dark:text-foam-dark"
+          >
+            Steam profile
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://store.steampowered.com/wishlist/profiles/76561198840684745/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-pine-light underline underline-offset-4 dark:text-foam-dark"
+          >
+            wishlist
+          </a>
+          .
+        </li>
       </ul>
     </div>
-    <div class="flex items-center gap-x-3 text-xl">
-      <p>Cool links:</p>
-      <Socials />
+    <div class="flex flex-col gap-y-1 text-xl">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p>Cool links:</p>
+        <Socials />
+      </div>
+      <p class="text-sm italic text-subtle-light dark:text-subtle-dark">
+        Prefer reaching out via Discord (<code>thaiminh2022</code>) or school
+        email (<a href="mailto:24521594@gm.uit.edu.vn" class="underline"
+          >24521594@gm.uit.edu.vn</a
+        >).
+      </p>
     </div>
     <BlogPosts />
   </article>

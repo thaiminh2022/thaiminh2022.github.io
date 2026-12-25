@@ -1,10 +1,11 @@
 ---
 import NavLinks from "./NavLinks.astro";
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="mt-auto flex w-full flex-col items-center p-3 pb-10 md:flex-row">
   <p class="text-center text-sm italic md:text-left">
-    Copyrighted Thaiminh2022 in 2023 "Very cool"
+    Copyrighted Thaiminh2022 in {currentYear} "Very cool"
   </p>
   <ul class="flex gap-x-4 text-sm font-light italic md:ml-auto">
     <NavLinks />

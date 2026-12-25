@@ -9,10 +9,13 @@ export async function getStaticPaths() {
   const uniqueTags = [...new Set(blogEntries.map((b) => b.data.tags).flat())];
 
   return uniqueTags.map((tag) => {
-    const posts = blogEntries.filter(
-      (p) =>
-        p.data.tags.findIndex((t) => t.toLowerCase() == tag.toLowerCase()) >= 0,
-    );
+    const posts = blogEntries
+      .filter(
+        (p) =>
+          p.data.tags.findIndex((t) => t.toLowerCase() == tag.toLowerCase()) >=
+          0,
+      )
+      .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     return {
       params: { slug: tag },
       props: { posts },
@@ -38,9 +41,9 @@ const { slug: tag } = Astro.params as Params;
   <div class="flex flex-col gap-y-2 py-3 text-xl">
     {
       posts.map((p) => (
-        <a class="flex flex-col gap-x-5  md:flex-row" href={`/blog/${p.slug}`}>
-          <p class="md:text-text italic text-text-light">
-            {p.data.date.toLocaleDateString(undefined, {
+        <a class="flex flex-col gap-x-5 md:flex-row" href={`/blog/${p.id}`}>
+          <p class="italic text-subtle-light dark:text-subtle-dark">
+            {p.data.date.toLocaleDateString("en-US", {
               dateStyle: "long",
             })}
           </p>

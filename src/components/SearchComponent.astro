@@ -4,7 +4,7 @@ import SearchDialog from "./SearchDialog";
 
 const blogEntries = await getCollection("blog");
 const searchLists = blogEntries.map((b) => ({
-  slug: b.slug,
+  slug: b.id,
   blogData: b.data,
 }));
 ---

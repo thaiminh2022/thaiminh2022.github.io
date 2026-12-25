@@ -1,12 +1,24 @@
 ---
+import { Image } from "astro:assets";
 import MainLayout from "@layouts/MainLayout.astro";
 import Socials from "@components/MainLayout/Socials.astro";
 import BlogPosts from "@components/Blog/BlogPosts.astro";
 import Icon from "@components/Icon.astro";
+import cauldronCover from "../assets/cauldron-master-devlog-1/04_triplanar_cobble_cliffs.png";
+import {
+  DISCORD_HANDLE,
+  GITHUB_URL,
+  ITCH_URL,
+  SCHOOL_EMAIL,
+  STEAM_PROFILE_URL,
+  STEAM_WISHLIST_URL,
+  games,
+  techStack,
+} from "../data/portfolio";
 ---
 
 <MainLayout title="Home">
-  <div class="flex flex-col gap-14 py-2 sm:py-6">
+  <div class="flex flex-col gap-16 py-2 sm:py-6">
     <section class="flex flex-col gap-7">
       <div class="flex flex-col gap-4">
         <h1
@@ -18,12 +30,38 @@ import Icon from "@components/Icon.astro";
         <p
           class="text-subtle-light dark:text-subtle-dark max-w-2xl text-lg leading-relaxed sm:text-xl"
         >
-          I'm a third-year Software Development student from Vietnam (<span
-            class="text-text-light dark:text-text-dark font-mono text-[0.95em]"
+          Third-year Software Development student at UIT (VNUHCM), Vietnam (<span
+            class="text-text-light dark:text-text-dark font-mono text-[0.95em] font-medium"
             >@thaiminh2022</span
-          >). I write devlogs about fighting game engines, shaders, and
-          whatever else I'm building.
+          >). I build 3D games, ship browser jam entries on itch.io, and write
+          devlogs about engines and shaders.
         </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={ITCH_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-love-light hover:opacity-90 dark:bg-rose-dark dark:text-base-dark inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity"
+        >
+          <Icon name="itch" class="h-4 w-4" />
+          <span>Play my games on itch.io</span>
+          <Icon name="external-link" class="h-3.5 w-3.5 opacity-90" />
+        </a>
+        <a
+          href="/games"
+          class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors"
+        >
+          <span>Portfolio &amp; Projects</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href="/blog"
+          class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors"
+        >
+          <span>Read Devlogs</span>
+        </a>
       </div>
 
       <dl
@@ -31,7 +69,7 @@ import Icon from "@components/Icon.astro";
       >
         <div class="flex flex-col gap-1">
           <dt
-            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase"
           >
             Currently learning
           </dt>
@@ -43,7 +81,7 @@ import Icon from "@components/Icon.astro";
 
         <div class="flex flex-col gap-1">
           <dt
-            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase"
           >
             Future goals
           </dt>
@@ -54,7 +92,7 @@ import Icon from "@components/Icon.astro";
 
         <div class="flex flex-col gap-1">
           <dt
-            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase"
           >
             Background &amp; hobbies
           </dt>
@@ -65,33 +103,45 @@ import Icon from "@components/Icon.astro";
 
         <div class="flex flex-col gap-1">
           <dt
-            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase"
           >
-            Games I play
+            Gaming &amp; portfolio
           </dt>
           <dd class="text-text-light dark:text-text-dark text-base leading-relaxed">
-            Check out my{" "}
+            Play on{" "}
             <a
-              href="https://steamcommunity.com/profiles/76561198840684745/"
+              href={ITCH_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 underline decoration-1 underline-offset-3 transition-colors"
+              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 font-medium underline decoration-1 underline-offset-3 transition-colors"
             >
-              Steam profile<Icon
+              itch.io<Icon
                 name="external-link"
-                class="h-3.5 w-3.5 shrink-0 opacity-75"
+                class="h-3.5 w-3.5 shrink-0 opacity-80"
+              />
+            </a>
+            , or view my{" "}
+            <a
+              href={STEAM_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 font-medium underline decoration-1 underline-offset-3 transition-colors"
+            >
+              Steam<Icon
+                name="external-link"
+                class="h-3.5 w-3.5 shrink-0 opacity-80"
               />
             </a>{" "}
-            and{" "}
+            &amp;{" "}
             <a
-              href="https://store.steampowered.com/wishlist/profiles/76561198840684745/"
+              href={STEAM_WISHLIST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 underline decoration-1 underline-offset-3 transition-colors"
+              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 font-medium underline decoration-1 underline-offset-3 transition-colors"
             >
               wishlist<Icon
                 name="external-link"
-                class="h-3.5 w-3.5 shrink-0 opacity-75"
+                class="h-3.5 w-3.5 shrink-0 opacity-80"
               />
             </a>
             .
@@ -103,15 +153,192 @@ import Icon from "@components/Icon.astro";
         <Socials />
         <p class="text-subtle-light dark:text-subtle-dark text-sm">
           Prefer reaching out via Discord (<code
-            class="bg-overlay-light border-highlight-med-light dark:bg-overlay-dark dark:border-highlight-med-dark rounded border px-1.5 py-0.5 font-mono text-xs"
-            >thaiminh2022</code
+            class="bg-overlay-light border-highlight-med-light text-text-light dark:bg-overlay-dark dark:border-highlight-med-dark dark:text-text-dark rounded border px-1.5 py-0.5 font-mono text-xs font-medium"
+            >{DISCORD_HANDLE}</code
           >) or school email (<a
-            href="mailto:24521594@gm.uit.edu.vn"
-            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark underline underline-offset-3 transition-colors"
-            >24521594@gm.uit.edu.vn</a
+            href={`mailto:${SCHOOL_EMAIL}`}
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark font-medium underline underline-offset-3 transition-colors"
+            >{SCHOOL_EMAIL}</a
           >).
         </p>
       </div>
+    </section>
+
+    <section class="flex flex-col gap-5" aria-labelledby="portfolio-heading">
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex flex-wrap items-baseline justify-between gap-3 border-b pb-3">
+        <h2
+          id="portfolio-heading"
+          class="font-display text-text-light dark:text-text-dark text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          Game Dev Portfolio
+        </h2>
+        <div class="flex items-center gap-4 text-sm font-medium">
+          <a
+            href={ITCH_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-love-light hover:text-pine-light dark:text-rose-dark dark:hover:text-foam-dark inline-flex items-center gap-1 transition-colors"
+          >
+            <span>thaiminh2022.itch.io</span>
+            <Icon name="external-link" class="h-3.5 w-3.5" />
+          </a>
+          <a
+            href="/games"
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 transition-colors"
+          >
+            <span>Full portfolio</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      {
+        games
+          .filter((g) => g.featured)
+          .map((game) => (
+            <article class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-[16rem_1fr]">
+              <a
+                href={game.href}
+                class="border-highlight-med-light dark:border-highlight-med-dark block aspect-[16/10] overflow-hidden border-b sm:aspect-auto sm:border-r sm:border-b-0"
+              >
+                <Image
+                  src={cauldronCover}
+                  alt="Cauldron Master triplanar PSX grass and cobblestone cliffs"
+                  class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                />
+              </a>
+              <div class="flex flex-col justify-between gap-3 p-5">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-overlay-light text-love-light border-highlight-med-light dark:bg-overlay-dark dark:text-rose-dark dark:border-highlight-med-dark rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold">
+                      {game.status}
+                    </span>
+                    <span class="text-muted-light dark:text-muted-dark font-mono text-xs">
+                      {game.engine} · {game.genre}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-text-light dark:text-text-dark text-xl leading-snug font-bold tracking-tight">
+                    <a
+                      href={game.href}
+                      class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+                    >
+                      {game.title}
+                    </a>
+                  </h3>
+                  <p class="text-subtle-light dark:text-subtle-dark text-sm leading-relaxed">
+                    {game.summary}
+                  </p>
+                </div>
+                <a
+                  href={game.href}
+                  class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 text-sm font-semibold transition-colors"
+                >
+                  <span>{game.ctaLabel}</span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))
+      }
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          games
+            .filter((g) => !g.featured)
+            .map((game) => (
+              <article class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark flex flex-col justify-between gap-4 rounded-xl border p-5">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="bg-overlay-light text-pine-light border-highlight-med-light dark:bg-overlay-dark dark:text-foam-dark dark:border-highlight-med-dark rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold">
+                      {game.status}
+                    </span>
+                    <span class="text-muted-light dark:text-muted-dark font-mono text-xs">
+                      {game.engine}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 class="font-display text-text-light dark:text-text-dark text-lg leading-snug font-bold tracking-tight">
+                      <a
+                        href={game.href}
+                        target={game.external ? "_blank" : undefined}
+                        rel={game.external ? "noopener noreferrer" : undefined}
+                        class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+                      >
+                        {game.title}
+                      </a>
+                    </h3>
+                    <p class="text-muted-light dark:text-muted-dark mt-0.5 font-mono text-xs">
+                      {game.genre}
+                    </p>
+                  </div>
+                  <p class="text-subtle-light dark:text-subtle-dark text-sm leading-relaxed">
+                    {game.summary}
+                  </p>
+                </div>
+                <a
+                  href={game.href}
+                  target={game.external ? "_blank" : undefined}
+                  rel={game.external ? "noopener noreferrer" : undefined}
+                  class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 text-sm font-semibold transition-colors"
+                >
+                  <span>{game.ctaLabel}</span>
+                  <Icon
+                    name={game.external ? "external-link" : "arrow-right"}
+                    class="h-3.5 w-3.5"
+                  />
+                </a>
+              </article>
+            ))
+        }
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4" aria-labelledby="stack-heading">
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex flex-wrap items-baseline justify-between gap-3 border-b pb-3">
+        <h2
+          id="stack-heading"
+          class="font-display text-text-light dark:text-text-dark text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          Core Stack
+        </h2>
+        <div class="flex items-center gap-4 text-sm font-medium">
+          <a
+            href="/games#projects"
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 transition-colors"
+          >
+            <span>Code projects</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-subtle-light hover:text-text-light dark:text-subtle-dark dark:hover:text-text-dark inline-flex items-center gap-1 transition-colors"
+          >
+            <span>GitHub</span>
+            <Icon name="external-link" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <dl class="divide-highlight-med-light dark:divide-highlight-med-dark flex flex-col divide-y">
+        {
+          techStack.map((group) => (
+            <div class="grid grid-cols-1 gap-2.5 py-3.5 first:pt-1 sm:grid-cols-[12.5rem_1fr] sm:items-baseline">
+              <dt class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase">
+                {group.category}
+              </dt>
+              <dd class="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span class="border-highlight-med-light bg-surface-light text-text-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark rounded-md border px-2.5 py-0.5 font-mono text-xs font-medium">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <BlogPosts heading="Writing" showViewAll={true} />

@@ -1,0 +1,291 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "@layouts/MainLayout.astro";
+import Icon from "@components/Icon.astro";
+import cauldronCover from "../assets/cauldron-master-devlog-1/04_triplanar_cobble_cliffs.png";
+import {
+  GITHUB_URL,
+  ITCH_URL,
+  codeProjects,
+  games,
+  techStack,
+} from "../data/portfolio";
+
+const featuredGame = games.find((g) => g.featured);
+const otherGames = games.filter((g) => !g.featured);
+---
+
+<MainLayout
+  title="Games & Portfolio"
+  description="Game dev portfolio of Hồ Quốc Thái (Thaiminh2022) — playable browser games on itch.io, Cauldron Master devlogs, and open-source engine & software projects."
+>
+  <div class="flex flex-col gap-14 py-2 sm:py-4">
+    <header class="border-highlight-med-light dark:border-highlight-med-dark flex flex-col gap-5 border-b pb-8">
+      <div class="flex flex-col gap-3">
+        <h1 class="font-display text-text-light dark:text-text-dark text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl">
+          Games &amp; Portfolio
+        </h1>
+        <p class="text-subtle-light dark:text-subtle-dark max-w-2xl text-lg leading-relaxed">
+          3D games in progress, playable browser jam entries on{" "}
+          <a
+            href={ITCH_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark font-medium underline underline-offset-3 transition-colors"
+          >
+            thaiminh2022.itch.io
+          </a>
+          , and open-source graphics &amp; software projects.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={ITCH_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-love-light hover:opacity-90 dark:bg-rose-dark dark:text-base-dark inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity"
+        >
+          <Icon name="itch" class="h-4 w-4" />
+          <span>Visit thaiminh2022.itch.io</span>
+          <Icon name="external-link" class="h-3.5 w-3.5 opacity-90" />
+        </a>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors"
+        >
+          <Icon name="github" class="h-4 w-4" />
+          <span>github.com/thaiminh2022</span>
+          <Icon name="external-link" class="h-3.5 w-3.5 opacity-75" />
+        </a>
+      </div>
+    </header>
+
+    <section class="flex flex-col gap-6" aria-labelledby="games-heading">
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex items-baseline justify-between gap-4 border-b pb-3">
+        <h2
+          id="games-heading"
+          class="font-display text-text-light dark:text-text-dark flex items-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          <Icon name="gamepad" class="text-love-light dark:text-rose-dark h-6 w-6 shrink-0" />
+          <span>Playable &amp; In-Progress Games</span>
+        </h2>
+        <a
+          href={ITCH_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark hidden shrink-0 items-center gap-1 text-sm font-medium transition-colors sm:inline-flex"
+        >
+          <span>All on itch.io</span>
+          <Icon name="external-link" class="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      {
+        featuredGame && (
+          <article class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark grid grid-cols-1 overflow-hidden rounded-2xl border md:grid-cols-[1.05fr_1fr]">
+            <a href={featuredGame.href} class="block overflow-hidden">
+              <Image
+                src={cauldronCover}
+                alt="Cauldron Master procedural 3D terrain with triplanar PSX grass tops and cobblestone cliffs"
+                class="h-full min-h-56 w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+              />
+            </a>
+            <div class="flex flex-col justify-between gap-5 p-6">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-overlay-light text-love-light border-highlight-med-light dark:bg-overlay-dark dark:text-rose-dark dark:border-highlight-med-dark rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold">
+                    {featuredGame.status}
+                  </span>
+                  <span class="text-muted-light dark:text-muted-dark font-mono text-xs">
+                    {featuredGame.engine} · {featuredGame.genre}
+                  </span>
+                </div>
+                <h3 class="font-display text-text-light dark:text-text-dark text-2xl font-extrabold tracking-tight">
+                  <a
+                    href={featuredGame.href}
+                    class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+                  >
+                    {featuredGame.title}
+                  </a>
+                </h3>
+                <p class="text-subtle-light dark:text-subtle-dark text-base leading-relaxed">
+                  {featuredGame.summary}
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {featuredGame.tags.map((tag) => (
+                    <span class="bg-overlay-light text-iris-light dark:bg-overlay-dark dark:text-iris-dark rounded-md px-2 py-0.5 font-mono text-xs font-medium">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <a
+                  href={featuredGame.href}
+                  class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+                >
+                  <span>{featuredGame.ctaLabel}</span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </article>
+        )
+      }
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {
+          otherGames.map((game) => (
+            <article class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark flex flex-col justify-between gap-5 rounded-2xl border p-6">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-overlay-light text-pine-light border-highlight-med-light dark:bg-overlay-dark dark:text-foam-dark dark:border-highlight-med-dark rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold">
+                    {game.status}
+                  </span>
+                  <span class="text-muted-light dark:text-muted-dark font-mono text-xs">
+                    {game.engine}
+                  </span>
+                </div>
+                <div>
+                  <h3 class="font-display text-text-light dark:text-text-dark text-xl font-bold tracking-tight">
+                    <a
+                      href={game.href}
+                      target={game.external ? "_blank" : undefined}
+                      rel={game.external ? "noopener noreferrer" : undefined}
+                      class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+                    >
+                      {game.title}
+                    </a>
+                  </h3>
+                  <p class="text-muted-light dark:text-muted-dark mt-0.5 font-mono text-xs">
+                    {game.genre}
+                  </p>
+                </div>
+                <p class="text-subtle-light dark:text-subtle-dark text-sm leading-relaxed sm:text-base">
+                  {game.summary}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {game.tags.map((tag) => (
+                    <span class="bg-overlay-light text-iris-light dark:bg-overlay-dark dark:text-iris-dark rounded-md px-2 py-0.5 font-mono text-xs font-medium">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <a
+                  href={game.href}
+                  target={game.external ? "_blank" : undefined}
+                  rel={game.external ? "noopener noreferrer" : undefined}
+                  class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+                >
+                  <span>{game.ctaLabel}</span>
+                  <Icon
+                    name={game.external ? "external-link" : "arrow-right"}
+                    class="h-3.5 w-3.5"
+                  />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
+      id="projects"
+      class="flex flex-col gap-6 scroll-mt-24"
+      aria-labelledby="projects-heading"
+    >
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex items-baseline justify-between gap-4 border-b pb-3">
+        <h2
+          id="projects-heading"
+          class="font-display text-text-light dark:text-text-dark flex items-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          <Icon name="code" class="text-pine-light dark:text-foam-dark h-6 w-6 shrink-0" />
+          <span>Engine, Graphics &amp; Software</span>
+        </h2>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark hidden shrink-0 items-center gap-1 text-sm font-medium transition-colors sm:inline-flex"
+        >
+          <span>All repos</span>
+          <Icon name="external-link" class="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {
+          codeProjects.map((project) => (
+            <article class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark flex flex-col justify-between gap-4 rounded-xl border p-5">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-mono text-text-light dark:text-text-dark text-base font-semibold">
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+                    >
+                      {project.name}
+                    </a>
+                  </h3>
+                  <span class="bg-overlay-light text-gold-light dark:bg-overlay-dark dark:text-gold-dark shrink-0 rounded-md px-2 py-0.5 font-mono text-xs font-medium">
+                    {project.stack}
+                  </span>
+                </div>
+                <p class="text-subtle-light dark:text-subtle-dark text-sm leading-relaxed">
+                  {project.summary}
+                </p>
+              </div>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 text-sm font-semibold transition-colors"
+              >
+                <span>View on GitHub</span>
+                <Icon name="external-link" class="h-3.5 w-3.5" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-6" aria-labelledby="stack-heading">
+      <div class="border-highlight-med-light dark:border-highlight-med-dark border-b pb-3">
+        <h2
+          id="stack-heading"
+          class="font-display text-text-light dark:text-text-dark flex items-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          <Icon name="layers" class="text-iris-light dark:text-iris-dark h-6 w-6 shrink-0" />
+          <span>Tech Stack</span>
+        </h2>
+      </div>
+
+      <dl class="divide-highlight-med-light dark:divide-highlight-med-dark flex flex-col divide-y">
+        {
+          techStack.map((group) => (
+            <div class="grid grid-cols-1 gap-3 py-4 first:pt-1 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <dt class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase">
+                {group.category}
+              </dt>
+              <dd class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="border-highlight-med-light bg-surface-light text-text-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark rounded-md border px-2.5 py-1 font-mono text-xs font-medium">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</MainLayout>

@@ -1,49 +1,31 @@
 ---
-
+import Icon from "@components/Icon.astro";
 ---
 
 <button
   type="button"
-  title="Theme Changer Button"
+  title="Toggle light/dark theme"
+  aria-label="Toggle light/dark theme"
   id="themeToggle"
-  class="flex aspect-square h-9 w-9 items-center justify-center rounded-md p-2 ring-zinc-400 transition-all hover:ring-2"
+  class="text-subtle-light hover:bg-overlay-light hover:text-text-light dark:text-subtle-dark dark:hover:bg-overlay-dark dark:hover:text-text-dark inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors"
 >
-  <div class="text-2xl dark:hidden">
-    <i class="bx bxs-sun"></i>
-  </div>
-  <div class="hidden text-2xl dark:block">
-    <i class="bx bxs-moon"></i>
-  </div>
+  <span class="inline-flex dark:hidden">
+    <Icon name="sun" class="h-[1.15rem] w-[1.15rem]" />
+  </span>
+  <span class="hidden dark:inline-flex">
+    <Icon name="moon" class="h-[1.15rem] w-[1.15rem]" />
+  </span>
 </button>
 
-<script is:inline>
-  const theme = (() => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
+<script>
+  const themeToggle = document.getElementById("themeToggle");
+  themeToggle?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const isDark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // ignore storage errors
     }
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  })();
-
-  if (theme === "light") {
-    document.documentElement.classList.remove("dark");
-  } else {
-    document.documentElement.classList.add("dark");
-  }
-
-  window.localStorage.setItem("theme", theme);
-
-  const handleToggleClick = () => {
-    const element = document.documentElement;
-    element.classList.toggle("dark");
-
-    const isDark = element.classList.contains("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  };
-
-  document
-    .getElementById("themeToggle")
-    .addEventListener("click", handleToggleClick);
+  });
 </script>

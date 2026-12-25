@@ -1,37 +1,53 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import Icon from "@components/Icon.astro";
 import { getCollection } from "astro:content";
 
 const blogEntries = await getCollection("blog");
-const tags = blogEntries.map((b) => b.data.tags).flat();
-const tagCount: { [tag: string]: number } = {};
+const tagMap = new Map<string, number>();
 
-tags.forEach((t) => {
-  if (t in tagCount) {
-    tagCount[t] += 1;
-  } else {
-    tagCount[t] = 1;
+for (const entry of blogEntries) {
+  for (const tag of entry.data.tags) {
+    tagMap.set(tag, (tagMap.get(tag) ?? 0) + 1);
   }
+}
+
+const sortedTags = Array.from(tagMap.entries()).sort((a, b) => {
+  if (b[1] !== a[1]) return b[1] - a[1];
+  return a[0].toLowerCase().localeCompare(b[0].toLowerCase());
 });
 ---
 
-<MainLayout title="Tag Archive">
-  <div class="flex flex-row gap-x-2">
-    <h1 class="text-3xl font-semibold">All Tags</h1>
-    <i class="bx bx-purchase-tag-alt text-3xl"></i>
+<MainLayout title="Tags">
+  <div class="flex flex-col gap-8 py-2 sm:py-4">
+    <header class="border-highlight-med-light dark:border-highlight-med-dark border-b pb-6">
+      <div class="flex items-center gap-3">
+        <Icon name="tag" class="text-iris-light dark:text-iris-dark h-7 w-7" />
+        <h1 class="font-display text-text-light dark:text-text-dark text-4xl font-extrabold tracking-tight">
+          Tags
+        </h1>
+      </div>
+      <p class="text-subtle-light dark:text-subtle-dark mt-2 text-base">
+        Browse posts by topic ({sortedTags.length} tags).
+      </p>
+    </header>
+
+    <ul class="flex flex-wrap gap-3">
+      {
+        sortedTags.map(([tag, count]) => (
+          <li>
+            <a
+              href={`/tags/${tag}`}
+              class="border-highlight-med-light bg-surface-light text-text-light hover:border-iris-light hover:text-iris-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-iris-dark dark:hover:text-iris-dark inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-sm transition-colors"
+            >
+              <span>#{tag}</span>
+              <span class="bg-overlay-light text-subtle-light dark:bg-overlay-dark dark:text-subtle-dark rounded-full px-2 py-0.5 text-xs tabular-nums">
+                {count}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
-  <ul class="mt-3 flex list-inside list-disc flex-col">
-    {
-      Object.entries(tagCount).map(([t, c]) => (
-        <li class="text-lg">
-          <a
-            href={`/tags/${t}`}
-            class="underline md:no-underline md:hover:underline"
-          >
-            {t} ({c})
-          </a>
-        </li>
-      ))
-    }
-  </ul>
 </MainLayout>

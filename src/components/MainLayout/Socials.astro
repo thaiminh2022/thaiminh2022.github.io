@@ -1,53 +1,88 @@
 ---
-
+import Icon from "@components/Icon.astro";
 ---
 
-<a
-  href="https://github.com/thaiminh2022"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="GitHub profile"
-  title="GitHub"
->
-  <i class="bx bxl-github text-3xl"></i>
-</a>
-<a
-  href="https://www.linkedin.com/in/thaiminh2022/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="LinkedIn profile"
-  title="LinkedIn"
->
-  <i class="bx bxl-linkedin-square text-3xl"></i>
-</a>
-<a
-  href="https://steamcommunity.com/profiles/76561198840684745/"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Steam profile"
-  title="Steam"
->
-  <i class="bx bxl-steam text-3xl"></i>
-</a>
-<a
-  href="mailto:24521594@gm.uit.edu.vn"
-  aria-label="School email (preferred)"
-  title="School Email (preferred): 24521594@gm.uit.edu.vn"
->
-  <i class="bx bxs-graduation text-3xl"></i>
-</a>
-<a
-  href="mailto:hoquocthai.hungbien+blog@gmail.com"
-  aria-label="Main email"
-  title="Main Email: hoquocthai.hungbien+blog@gmail.com"
->
-  <i class="bx bxl-gmail text-3xl"></i>
-</a>
-<span
-  class="inline-flex items-center gap-x-1"
-  title="Discord (preferred): thaiminh2022"
-  aria-label="Discord: thaiminh2022"
->
-  <i class="bx bxl-discord-alt text-3xl"></i>
-  <span class="text-base">@thaiminh2022</span>
-</span>
+<div class="flex flex-wrap items-center gap-2.5">
+  <a
+    href="https://github.com/thaiminh2022"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <Icon name="github" class="h-4 w-4" />
+    <span>GitHub</span>
+  </a>
+  <a
+    href="https://www.linkedin.com/in/thaiminh2022/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <Icon name="linkedin" class="h-4 w-4" />
+    <span>LinkedIn</span>
+  </a>
+  <a
+    href="https://steamcommunity.com/profiles/76561198840684745/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <Icon name="steam" class="h-4 w-4" />
+    <span>Steam</span>
+  </a>
+  <a
+    href="mailto:24521594@gm.uit.edu.vn"
+    title="School email (preferred): 24521594@gm.uit.edu.vn"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-love-light hover:text-love-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-rose-dark dark:hover:text-rose-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <Icon name="graduation" class="h-4 w-4" />
+    <span>School email</span>
+  </a>
+  <a
+    href="mailto:hoquocthai.hungbien+blog@gmail.com"
+    title="Main email: hoquocthai.hungbien+blog@gmail.com"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <Icon name="mail" class="h-4 w-4" />
+    <span>Email</span>
+  </a>
+  <button
+    type="button"
+    id="copy-discord-btn"
+    data-discord="thaiminh2022"
+    title="Click to copy Discord username: thaiminh2022"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-iris-light hover:text-iris-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-iris-dark dark:hover:text-iris-dark inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+  >
+    <span id="discord-icon-default" class="inline-flex">
+      <Icon name="discord" class="h-4 w-4" />
+    </span>
+    <span id="discord-icon-copied" class="hidden">
+      <Icon name="check" class="h-4 w-4" />
+    </span>
+    <span id="discord-label">@thaiminh2022</span>
+  </button>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("#copy-discord-btn");
+  const label = document.querySelector<HTMLElement>("#discord-label");
+  const iconDefault = document.querySelector<HTMLElement>("#discord-icon-default");
+  const iconCopied = document.querySelector<HTMLElement>("#discord-icon-copied");
+
+  btn?.addEventListener("click", async () => {
+    const handle = btn.dataset.discord ?? "thaiminh2022";
+    try {
+      await navigator.clipboard.writeText(handle);
+      if (label) label.textContent = "Copied!";
+      iconDefault?.classList.add("hidden");
+      iconCopied?.classList.remove("hidden");
+      setTimeout(() => {
+        if (label) label.textContent = `@${handle}`;
+        iconDefault?.classList.remove("hidden");
+        iconCopied?.classList.add("hidden");
+      }, 1800);
+    } catch {
+      if (label) label.textContent = handle;
+    }
+  });
+</script>

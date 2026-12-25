@@ -1,8 +1,26 @@
 ---
+import { getCollection } from "astro:content";
 import BlogPosts from "@components/Blog/BlogPosts.astro";
 import MainLayout from "@layouts/MainLayout.astro";
+
+const posts = await getCollection("blog");
 ---
 
-<MainLayout title="Blog Posts">
-  <BlogPosts />
+<MainLayout title="Blog">
+  <div class="flex flex-col gap-8 py-2 sm:py-4">
+    <header class="border-highlight-med-light dark:border-highlight-med-dark border-b pb-6">
+      <div class="flex items-baseline justify-between gap-4">
+        <h1 class="font-display text-text-light dark:text-text-dark text-4xl font-extrabold tracking-tight">
+          Blog
+        </h1>
+        <span class="text-subtle-light dark:text-subtle-dark font-mono text-sm tabular-nums">
+          {posts.length} {posts.length === 1 ? "post" : "posts"}
+        </span>
+      </div>
+      <p class="text-subtle-light dark:text-subtle-dark mt-2 max-w-[60ch] text-base leading-relaxed">
+        Devlogs, shader bugs, theme experiments, and notes from building things.
+      </p>
+    </header>
+    <BlogPosts posts={posts} />
+  </div>
 </MainLayout>

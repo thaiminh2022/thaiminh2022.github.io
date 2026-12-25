@@ -2,65 +2,118 @@
 import MainLayout from "@layouts/MainLayout.astro";
 import Socials from "@components/MainLayout/Socials.astro";
 import BlogPosts from "@components/Blog/BlogPosts.astro";
+import Icon from "@components/Icon.astro";
 ---
 
 <MainLayout title="Home">
-  <article class="flex flex-col gap-y-5">
-    <h1 class="text-4xl font-bold text-rose-light dark:text-rose-dark">
-      Hello <span class="underline">My Friends</span>
-    </h1>
-    <div class="text-xl">
-      <h2 class="font-bold">
-        I'm a third-year Software Development student from Vietnam.
-      </h2>
-      <ul class="mt-2 list-inside list-disc space-y-1">
-        <li>
-          Diving deep into 3D game development (Godot, Bevy, C++/DirectX, and
-          everything around it)
-        </li>
-        <li>
-          Also learning Traditional Chinese (繁體中文) on the side
-        </li>
-        <li>
-          Future Goals: Learn 3D modeling, make a game, and retire for life.
-        </li>
-        <li>Fun Fact: I have been coding since grade 5.</li>
-        <li>Instruments I enjoy: Piano, Violin.</li>
-        <li>
-          Games I play: Check out my{" "}
-          <a
-            href="https://steamcommunity.com/profiles/76561198840684745/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-pine-light underline underline-offset-4 dark:text-foam-dark"
-          >
-            Steam profile
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://store.steampowered.com/wishlist/profiles/76561198840684745/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-pine-light underline underline-offset-4 dark:text-foam-dark"
-          >
-            wishlist
-          </a>
-          .
-        </li>
-      </ul>
-    </div>
-    <div class="flex flex-col gap-y-1 text-xl">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p>Cool links:</p>
-        <Socials />
+  <div class="flex flex-col gap-14 py-2 sm:py-6">
+    <section class="flex flex-col gap-7">
+      <div class="flex flex-col gap-4">
+        <h1
+          class="font-display text-text-light dark:text-text-dark text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl"
+        >
+          Hi, I'm{" "}
+          <span class="text-rose-light dark:text-rose-dark">Hồ Quốc Thái</span>
+        </h1>
+        <p
+          class="text-subtle-light dark:text-subtle-dark max-w-2xl text-lg leading-relaxed sm:text-xl"
+        >
+          I'm a third-year Software Development student from Vietnam (<span
+            class="text-text-light dark:text-text-dark font-mono text-[0.95em]"
+            >@thaiminh2022</span
+          >). I write devlogs about fighting game engines, shaders, and
+          whatever else I'm building.
+        </p>
       </div>
-      <p class="text-sm italic text-subtle-light dark:text-subtle-dark">
-        Prefer reaching out via Discord (<code>thaiminh2022</code>) or school
-        email (<a href="mailto:24521594@gm.uit.edu.vn" class="underline"
-          >24521594@gm.uit.edu.vn</a
-        >).
-      </p>
-    </div>
-    <BlogPosts />
-  </article>
+
+      <dl
+        class="border-highlight-med-light dark:border-highlight-med-dark grid grid-cols-1 gap-x-10 gap-y-5 border-y py-6 sm:grid-cols-2"
+      >
+        <div class="flex flex-col gap-1">
+          <dt
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+          >
+            Currently learning
+          </dt>
+          <dd class="text-text-light dark:text-text-dark text-base leading-relaxed">
+            3D game development (Godot, Bevy, C++/DirectX) &amp; Traditional
+            Chinese (繁體中文) on the side.
+          </dd>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <dt
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+          >
+            Future goals
+          </dt>
+          <dd class="text-text-light dark:text-text-dark text-base leading-relaxed">
+            Learn 3D modeling, make a game, and retire for life.
+          </dd>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <dt
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+          >
+            Background &amp; hobbies
+          </dt>
+          <dd class="text-text-light dark:text-text-dark text-base leading-relaxed">
+            Coding since grade 5. Enjoys playing Piano and Violin.
+          </dd>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <dt
+            class="text-muted-light dark:text-muted-dark font-mono text-xs font-medium tracking-wider uppercase"
+          >
+            Games I play
+          </dt>
+          <dd class="text-text-light dark:text-text-dark text-base leading-relaxed">
+            Check out my{" "}
+            <a
+              href="https://steamcommunity.com/profiles/76561198840684745/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 underline decoration-1 underline-offset-3 transition-colors"
+            >
+              Steam profile<Icon
+                name="external-link"
+                class="h-3.5 w-3.5 shrink-0 opacity-75"
+              />
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://store.steampowered.com/wishlist/profiles/76561198840684745/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-0.5 underline decoration-1 underline-offset-3 transition-colors"
+            >
+              wishlist<Icon
+                name="external-link"
+                class="h-3.5 w-3.5 shrink-0 opacity-75"
+              />
+            </a>
+            .
+          </dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-3">
+        <Socials />
+        <p class="text-subtle-light dark:text-subtle-dark text-sm">
+          Prefer reaching out via Discord (<code
+            class="bg-overlay-light border-highlight-med-light dark:bg-overlay-dark dark:border-highlight-med-dark rounded border px-1.5 py-0.5 font-mono text-xs"
+            >thaiminh2022</code
+          >) or school email (<a
+            href="mailto:24521594@gm.uit.edu.vn"
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark underline underline-offset-3 transition-colors"
+            >24521594@gm.uit.edu.vn</a
+          >).
+        </p>
+      </div>
+    </section>
+
+    <BlogPosts heading="Writing" showViewAll={true} />
+  </div>
 </MainLayout>

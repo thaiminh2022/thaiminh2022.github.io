@@ -1,13 +1,94 @@
 ---
-import NavLinks from "./NavLinks.astro";
+import Icon from "@components/Icon.astro";
+
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-auto flex w-full flex-col items-center p-3 pb-10 md:flex-row">
-  <p class="text-center text-sm italic md:text-left">
-    Copyrighted Thaiminh2022 in {currentYear} "Very cool"
-  </p>
-  <ul class="flex gap-x-4 text-sm font-light italic md:ml-auto">
-    <NavLinks />
-  </ul>
+<footer
+  class="border-highlight-med-light/80 dark:border-highlight-med-dark/80 mt-16 border-t"
+>
+  <div
+    class:list={[
+      "mx-auto flex w-full flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8",
+      wide ? "max-w-6xl" : "max-w-4xl",
+    ]}
+  >
+    <p
+      class="text-subtle-light dark:text-subtle-dark text-center text-sm italic sm:text-left"
+    >
+      Copyrighted Thaiminh2022 in {currentYear} "Very cool"
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <nav aria-label="Footer navigation">
+        <ul class="text-subtle-light dark:text-subtle-dark flex items-center gap-4 text-sm">
+          <li>
+            <a
+              href="/"
+              class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+            >
+              Home
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog"
+              class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+            >
+              Blog
+            </a>
+          </li>
+          <li>
+            <a
+              href="/tags"
+              class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+            >
+              Tags
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog/about-me"
+              class="hover:text-pine-light dark:hover:text-foam-dark transition-colors"
+            >
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex items-center gap-2 border-l pl-4">
+        <a
+          href="https://github.com/thaiminh2022"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="text-subtle-light hover:text-text-light dark:text-subtle-dark dark:hover:text-text-dark inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors"
+        >
+          <Icon name="github" class="h-4 w-4" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/thaiminh2022/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="text-subtle-light hover:text-text-light dark:text-subtle-dark dark:hover:text-text-dark inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors"
+        >
+          <Icon name="linkedin" class="h-4 w-4" />
+        </a>
+        <a
+          href="https://steamcommunity.com/profiles/76561198840684745/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Steam"
+          class="text-subtle-light hover:text-text-light dark:text-subtle-dark dark:hover:text-text-dark inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors"
+        >
+          <Icon name="steam" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
 </footer>

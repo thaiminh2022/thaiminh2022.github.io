@@ -1,62 +1,332 @@
 ---
-import TableOfContent from "@components/Blog/TableOfContent.astro";
-import MainLayout from "./MainLayout.astro";
-import { render, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import getReadingTime from "reading-time";
-import "@styles/blogStyles.css";
+import MainLayout from "./MainLayout.astro";
+import TableOfContent from "@components/Blog/TableOfContent.astro";
 import ScrollToTop from "@components/ScrollToTop.astro";
+import Icon from "@components/Icon.astro";
+import "@styles/blogStyles.css";
 
-type Props = {
+interface Props {
   title: string;
   entry: CollectionEntry<"blog">;
-};
+}
+
 const { title, entry } = Astro.props;
 
 const { Content, headings } = await render(entry);
-const date = entry.data.date.toLocaleDateString("en-US", {
-  dateStyle: "long",
+const formattedDate = entry.data.date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
 });
+const readTime = getReadingTime(entry.body ?? "").text;
 
-const minuteReads = getReadingTime(entry.body ?? "").text;
+const allPosts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const currentIndex = allPosts.findIndex((p) => p.id === entry.id);
+const newerPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+const olderPost =
+  currentIndex >= 0 && currentIndex < allPosts.length - 1
+    ? allPosts[currentIndex + 1]
+    : null;
+const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
-<MainLayout title={title} description={entry.data.description}>
-  <main class="flex flex-col justify-center gap-y-1">
-    <section class="bg-overlay-light p-3 dark:bg-overlay-dark">
-      <h1 class="text-3xl font-bold text-gold-light dark:text-gold-dark">
-        {entry.data.title}
-      </h1>
-      <p class="text-base font-semibold md:text-lg">{date} / {minuteReads}</p>
-      <div
-        class="flex flex-wrap items-center gap-x-2 text-subtle-light dark:text-subtle-dark"
-      >
-        <i class="bx bx-purchase-tag-alt text-base md:text-lg"></i>
-        {
-          entry.data.tags.map((tag) => (
-            <a
-              class="text-base underline hover:underline md:no-underline"
-              href={`/tags/${tag}`}
-            >
-              #{tag}{" "}
-            </a>
-          ))
-        }
+<MainLayout title={title} description={entry.data.description} wide={true}>
+  <div
+    id="reading-progress"
+    aria-hidden="true"
+    class="bg-love-light dark:bg-rose-dark pointer-events-none fixed top-0 left-0 z-50 h-[3px] w-0 transition-[width] duration-75"
+  >
+  </div>
+
+  <div
+    class:list={[
+      "mx-auto grid grid-cols-1 gap-10",
+      hasToc
+        ? "xl:grid-cols-[minmax(0,41rem)_15rem] xl:justify-center xl:gap-14"
+        : "max-w-[41rem]",
+    ]}
+  >
+    <div class="min-w-0">
+      <div class="mb-6">
+        <a
+          href="/blog"
+          class="text-subtle-light hover:text-pine-light dark:text-subtle-dark dark:hover:text-foam-dark inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+        >
+          <Icon name="arrow-left" class="h-4 w-4" />
+          <span>All posts</span>
+        </a>
       </div>
-    </section>
 
-    <TableOfContent headings={headings} />
+      <header class="border-highlight-med-light dark:border-highlight-med-dark mb-8 border-b pb-7">
+        <div
+          class="text-subtle-light dark:text-subtle-dark mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tabular-nums sm:text-sm"
+        >
+          <time datetime={entry.data.date.toISOString()}>
+            {formattedDate}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span>{readTime}</span>
+          <span aria-hidden="true">·</span>
+          <span>{entry.data.author}</span>
+        </div>
 
-    <article class="content bg-surface-light px-3 dark:bg-surface-dark">
+        <h1
+          class="font-display text-text-light dark:text-text-dark text-3xl leading-[1.15] font-extrabold tracking-tight sm:text-4xl lg:text-[2.55rem]"
+        >
+          {entry.data.title}
+        </h1>
+
+        <p
+          class="text-subtle-light dark:text-subtle-dark mt-4 text-lg leading-relaxed"
+        >
+          {entry.data.description}
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          {
+            entry.data.tags.map((tag) => (
+              <a
+                href={`/tags/${tag}`}
+                class="bg-overlay-light text-iris-light hover:bg-highlight-med-light dark:bg-overlay-dark dark:text-iris-dark dark:hover:bg-highlight-med-dark rounded-md px-2.5 py-1 font-mono text-xs transition-colors"
+              >
+                #{tag}
+              </a>
+            ))
+          }
+        </div>
+      </header>
+
       {
-        entry.data.heroImage && (
-          <img
-            src={entry.data.heroImage.src}
-            alt={entry.data.heroImage.alt ?? ""}
-          />
+        hasToc && (
+          <div class="mb-8 xl:hidden">
+            <TableOfContent headings={headings} variant="mobile" />
+          </div>
         )
       }
-      <Content />
-    </article>
-  </main>
+
+      {
+        entry.data.heroImage && (
+          <figure class="mb-8">
+            <img
+              src={entry.data.heroImage.src}
+              alt={entry.data.heroImage.alt ?? ""}
+              class="border-highlight-med-light dark:border-highlight-med-dark max-h-[26rem] w-full rounded-xl border object-cover"
+            />
+            {entry.data.heroImage.alt && (
+              <figcaption class="text-subtle-light dark:text-subtle-dark mt-2 text-center text-sm italic">
+                {entry.data.heroImage.alt}
+              </figcaption>
+            )}
+          </figure>
+        )
+      }
+
+      <article class="content">
+        <Content />
+      </article>
+
+      {
+        (newerPost || olderPost) && (
+          <nav
+            aria-label="Adjacent posts"
+            class="border-highlight-med-light dark:border-highlight-med-dark mt-14 grid grid-cols-1 gap-4 border-t pt-8 sm:grid-cols-2"
+          >
+            {olderPost ? (
+              <a
+                href={`/blog/${olderPost.id}`}
+                class="group border-highlight-med-light bg-surface-light hover:border-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:hover:border-foam-dark flex flex-col gap-1 rounded-xl border p-4 transition-colors"
+              >
+                <span class="text-muted-light dark:text-muted-dark inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider">
+                  <Icon name="arrow-left" class="h-3.5 w-3.5" />
+                  <span>Older</span>
+                </span>
+                <span class="font-display text-text-light group-hover:text-pine-light dark:text-text-dark dark:group-hover:text-foam-dark text-base font-bold transition-colors">
+                  {olderPost.data.title}
+                </span>
+              </a>
+            ) : (
+              <div />
+            )}
+            {newerPost && (
+              <a
+                href={`/blog/${newerPost.id}`}
+                class="group border-highlight-med-light bg-surface-light hover:border-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:hover:border-foam-dark flex flex-col items-end gap-1 rounded-xl border p-4 text-right transition-colors"
+              >
+                <span class="text-muted-light dark:text-muted-dark inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider">
+                  <span>Newer</span>
+                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                </span>
+                <span class="font-display text-text-light group-hover:text-pine-light dark:text-text-dark dark:group-hover:text-foam-dark text-base font-bold transition-colors">
+                  {newerPost.data.title}
+                </span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </div>
+
+    {
+      hasToc && (
+        <aside class="hidden xl:block">
+          <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8">
+            <TableOfContent headings={headings} variant="desktop" />
+          </div>
+        </aside>
+      )
+    }
+  </div>
+
+  <dialog
+    id="image-lightbox"
+    aria-label="Zoomed image viewer"
+    class="image-lightbox"
+  >
+    <button
+      type="button"
+      id="image-lightbox-close"
+      aria-label="Close image viewer"
+      class="image-lightbox-close"
+    >
+      <Icon name="x" class="h-4 w-4" />
+    </button>
+    <img id="image-lightbox-img" src="" alt="" />
+    <p id="image-lightbox-caption" class="image-lightbox-caption"></p>
+  </dialog>
+
   <ScrollToTop />
+
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById("reading-progress");
+    const updateProgress = () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+
+    // Active TOC section tracking
+    const tocLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("#desktop-toc-list .toc-link"),
+    );
+    if (tocLinks.length > 0) {
+      const headingEls = tocLinks
+        .map((link) => {
+          const slug = link.dataset.tocSlug;
+          return slug ? document.getElementById(slug) : null;
+        })
+        .filter((el): el is HTMLElement => el !== null);
+
+      const setActive = (slug: string) => {
+        tocLinks.forEach((link) => {
+          link.dataset.active = link.dataset.tocSlug === slug ? "true" : "false";
+        });
+      };
+
+      if (headingEls[0]) setActive(headingEls[0].id);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]?.target.id) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: "-88px 0px -65% 0px", threshold: 0 },
+      );
+      headingEls.forEach((el) => observer.observe(el));
+    }
+
+    // Wrap code blocks with clean header bar (language + Copy button)
+    document.querySelectorAll<HTMLPreElement>(".content pre").forEach((pre) => {
+      if (pre.parentElement?.classList.contains("code-block-wrapper")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "code-block-wrapper";
+
+      const header = document.createElement("div");
+      header.className = "code-block-header";
+
+      const lang = document.createElement("span");
+      lang.className = "code-block-lang";
+      lang.textContent = pre.dataset.language || "code";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code to clipboard");
+      btn.addEventListener("click", async () => {
+        const text = pre.innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied";
+          btn.dataset.copied = "true";
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            delete btn.dataset.copied;
+          }, 1600);
+        } catch {
+          btn.textContent = "Failed";
+          setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1600);
+        }
+      });
+
+      header.appendChild(lang);
+      header.appendChild(btn);
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(header);
+      wrapper.appendChild(pre);
+    });
+
+    // Click-to-zoom lightbox for screenshots
+    const lightbox = document.getElementById(
+      "image-lightbox",
+    ) as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById(
+      "image-lightbox-img",
+    ) as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById("image-lightbox-caption");
+    const lightboxClose = document.getElementById("image-lightbox-close");
+
+    document
+      .querySelectorAll<HTMLImageElement>(".content p > img")
+      .forEach((img) => {
+        const src = img.getAttribute("src") ?? "";
+        if (
+          src.includes("shields.io") ||
+          src.includes("spotify-github-profile") ||
+          src.includes("github-readme-stats") ||
+          src.includes("tenor.gif") ||
+          src.includes("giphy.gif")
+        ) {
+          return;
+        }
+        img.addEventListener("click", () => {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+          if (lightboxCaption) lightboxCaption.textContent = img.alt;
+          lightbox.showModal();
+        });
+      });
+
+    lightboxClose?.addEventListener("click", () => lightbox?.close());
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+  </script>
 </MainLayout>

@@ -1,47 +1,65 @@
 ---
 import Icon from "@components/Icon.astro";
+import {
+  DISCORD_HANDLE,
+  GITHUB_URL,
+  ITCH_URL,
+  LINKEDIN_URL,
+  MAIN_EMAIL,
+  SCHOOL_EMAIL,
+  STEAM_PROFILE_URL,
+} from "../../data/portfolio";
 ---
 
-<div class="flex flex-wrap items-center gap-2.5">
+<div class="flex flex-wrap items-center gap-2">
   <a
-    href="https://github.com/thaiminh2022"
+    href={ITCH_URL}
     target="_blank"
     rel="noopener noreferrer"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    class="border-love-light/60 bg-surface-light text-love-light hover:bg-love-light hover:border-love-light hover:text-white dark:border-rose-dark/60 dark:bg-surface-dark dark:text-rose-dark dark:hover:bg-rose-dark dark:hover:border-rose-dark dark:hover:text-base-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors"
+  >
+    <Icon name="itch" class="h-4 w-4" />
+    <span>itch.io</span>
+  </a>
+  <a
+    href={GITHUB_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <Icon name="github" class="h-4 w-4" />
     <span>GitHub</span>
   </a>
   <a
-    href="https://www.linkedin.com/in/thaiminh2022/"
+    href={LINKEDIN_URL}
     target="_blank"
     rel="noopener noreferrer"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <Icon name="linkedin" class="h-4 w-4" />
     <span>LinkedIn</span>
   </a>
   <a
-    href="https://steamcommunity.com/profiles/76561198840684745/"
+    href={STEAM_PROFILE_URL}
     target="_blank"
     rel="noopener noreferrer"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <Icon name="steam" class="h-4 w-4" />
     <span>Steam</span>
   </a>
   <a
-    href="mailto:24521594@gm.uit.edu.vn"
-    title="School email (preferred): 24521594@gm.uit.edu.vn"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-love-light hover:text-love-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-rose-dark dark:hover:text-rose-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    href={`mailto:${SCHOOL_EMAIL}`}
+    title={`School email (preferred): ${SCHOOL_EMAIL}`}
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-love-light hover:text-love-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-rose-dark dark:hover:text-rose-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <Icon name="graduation" class="h-4 w-4" />
     <span>School email</span>
   </a>
   <a
-    href="mailto:hoquocthai.hungbien+blog@gmail.com"
-    title="Main email: hoquocthai.hungbien+blog@gmail.com"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    href={`mailto:${MAIN_EMAIL}`}
+    title={`Main email: ${MAIN_EMAIL}`}
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-pine-light hover:text-pine-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-foam-dark dark:hover:text-foam-dark inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <Icon name="mail" class="h-4 w-4" />
     <span>Email</span>
@@ -49,9 +67,9 @@ import Icon from "@components/Icon.astro";
   <button
     type="button"
     id="copy-discord-btn"
-    data-discord="thaiminh2022"
-    title="Click to copy Discord username: thaiminh2022"
-    class="border-highlight-med-light bg-surface-light text-text-light hover:border-iris-light hover:text-iris-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-iris-dark dark:hover:text-iris-dark inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors"
+    data-discord={DISCORD_HANDLE}
+    title={`Click to copy Discord username: ${DISCORD_HANDLE}`}
+    class="border-highlight-med-light bg-surface-light text-text-light hover:border-iris-light hover:text-iris-light dark:border-highlight-med-dark dark:bg-surface-dark dark:text-text-dark dark:hover:border-iris-dark dark:hover:text-iris-dark inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
   >
     <span id="discord-icon-default" class="inline-flex">
       <Icon name="discord" class="h-4 w-4" />
@@ -59,7 +77,7 @@ import Icon from "@components/Icon.astro";
     <span id="discord-icon-copied" class="hidden">
       <Icon name="check" class="h-4 w-4" />
     </span>
-    <span id="discord-label">@thaiminh2022</span>
+    <span id="discord-label">@{DISCORD_HANDLE}</span>
   </button>
 </div>
 

@@ -12,8 +12,8 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       themes: {
-        light: "rose-pine-dawn",
-        dark: "rose-pine-moon",
+        light: "github-light-high-contrast",
+        dark: "rose-pine",
       },
     },
   },

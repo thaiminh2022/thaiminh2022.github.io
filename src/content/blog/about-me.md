@@ -1,7 +1,7 @@
 ---
 title: About me
 description: About Hồ Quốc Thái (Thaiminh2022) — Software Development student, 3D game dev learner, and tech stack.
-date: 2026-12-25
+date: 2026-12-24
 author: Thaiminh2022
 tags: ["About", "me", "thaiminh2022"]
 ---
@@ -12,14 +12,23 @@ tags: ["About", "me", "thaiminh2022"]
 
 <img align="right" alt="GIF" width="160px" src="https://media.giphy.com/media/du3J3cXyzhj75IOgvA/giphy.gif" />
 
-## I'm a third-year Software Development student from Vietnam.
+## I'm a third-year Software Development student at UIT (VNUHCM), Vietnam.
 
 - 🎮 Diving deep into 3D game development (Godot, Bevy, C++/DirectX, and more).
+- 🕹️ Game dev portfolio: [thaiminh2022.itch.io](https://thaiminh2022.itch.io) (also see [/games](/games)).
 - 🈶 Also learning Traditional Chinese (繁體中文) on the side.
 - 💪 Future Goals: Learn 3D modeling, make a game, and retire for life.
 - ⚡ Fun fact: I have been coding since grade 5.
 - 🎵 Instruments I enjoy: Piano 🎹, Violin 🎻.
-- 🕹️ Games I play: Check out my [Steam profile](https://steamcommunity.com/profiles/76561198840684745/) and [Steam wishlist](https://store.steampowered.com/wishlist/profiles/76561198840684745/).
+- 🎯 Games I play: Check out my [Steam profile](https://steamcommunity.com/profiles/76561198840684745/) and [Steam wishlist](https://store.steampowered.com/wishlist/profiles/76561198840684745/).
+
+---
+
+### Playable Games & Current Project 🕹️
+
+- **Cauldron Master** *(In Development — Godot 4.8)*: 3D horde-survival with procedural terrain & PSX triplanar shaders. [Read Devlog #1](/blog/cauldron-master-devlog-1).
+- **Golden Sickle** *(Play in Browser — itch.io)*: Collect enough mistletoe before the crack of dawn (Jame Gam Christmas Edition). [Play on itch.io](https://thaiminh2022.itch.io/golden-sickle).
+- **The Lost Records of Foxy** *(Play in Browser — itch.io)*: Record 10 seconds of yourself and team up with your clone to solve first-person 3D puzzles. [Play on itch.io](https://thaiminh2022.itch.io/nhom1-the-lost-records-of-foxy).
 
 ---
 
@@ -37,6 +46,7 @@ tags: ["About", "me", "thaiminh2022"]
 
 > **Preferred contact:** Discord (`thaiminh2022`) or school email (`24521594@gm.uit.edu.vn`).
 
+- Game Dev Portfolio: [thaiminh2022.itch.io](https://thaiminh2022.itch.io)
 - Discord: `thaiminh2022` *(preferred)*
 - School Email: [24521594@gm.uit.edu.vn](mailto:24521594@gm.uit.edu.vn) *(preferred)*
 - Main Email: [hoquocthai.hungbien+blog@gmail.com](mailto:hoquocthai.hungbien+blog@gmail.com)

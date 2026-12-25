@@ -77,7 +77,7 @@
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.85em;
-  opacity: 0.55;
+  opacity: 0.75;
   color: var(--color-iris-light);
   transition: opacity 150ms ease;
 }
@@ -98,6 +98,11 @@
 }
 
 /* Paragraphs & emphasis */
+.content p,
+.content li {
+  max-width: 65ch;
+}
+
 .content p {
   margin-block: 1.2em;
   text-wrap: pretty;
@@ -105,11 +110,11 @@
 
 .content strong {
   font-weight: 600;
-  color: var(--color-text-light);
+  color: #110f1c;
 }
 
 .dark .content strong {
-  color: #f4f2ff;
+  color: #ffffff;
 }
 
 /* Links */
@@ -290,6 +295,7 @@
   line-height: 1.65;
   tab-size: 2;
   border-radius: 0;
+  background-color: var(--color-surface-light);
 }
 
 .content pre:not(.code-block-wrapper > pre) {

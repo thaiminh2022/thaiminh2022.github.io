@@ -7,41 +7,41 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Rosé Pine Dawn (Light) — WCAG AA verified foregrounds */
-  --color-base-light: #faf4ed;
-  --color-surface-light: #fffaf3;
-  --color-overlay-light: #f2e9e1;
-  --color-highlight-low-light: #f4ede8;
-  --color-highlight-med-light: #dfdad9;
-  --color-highlight-high-light: #cecacd;
+  /* Rosé Pine Dawn (Light — High Contrast) */
+  --color-base-light: #f8f6f2;
+  --color-surface-light: #ffffff;
+  --color-overlay-light: #ede9e3;
+  --color-highlight-low-light: #f0ece6;
+  --color-highlight-med-light: #c9c3bc;
+  --color-highlight-high-light: #948d9e;
 
-  --color-text-light: #575279;
-  --color-subtle-light: #5e597c;
-  --color-muted-light: #5f5a7d;
-  --color-love-light: #a63d5c;
-  --color-gold-light: #945a0c;
-  --color-rose-light: #9e4541;
-  --color-pine-light: #286983;
-  --color-foam-light: #2c6d78;
-  --color-iris-light: #6b538a;
+  --color-text-light: #1e1b2e;
+  --color-subtle-light: #433e5c;
+  --color-muted-light: #524d6d;
+  --color-love-light: #9b1c47;
+  --color-gold-light: #7c4700;
+  --color-rose-light: #962d2a;
+  --color-pine-light: #15526b;
+  --color-foam-light: #165a66;
+  --color-iris-light: #54357a;
 
-  /* Rosé Pine Moon (Dark) */
-  --color-base-dark: #232136;
-  --color-surface-dark: #2a273f;
-  --color-overlay-dark: #393552;
-  --color-highlight-low-dark: #2a283e;
-  --color-highlight-med-dark: #44415a;
-  --color-highlight-high-dark: #56526e;
+  /* Rosé Pine Main (Dark — High Contrast) */
+  --color-base-dark: #14121f;
+  --color-surface-dark: #1c1a2b;
+  --color-overlay-dark: #27243b;
+  --color-highlight-low-dark: #221f33;
+  --color-highlight-med-dark: #3e3a59;
+  --color-highlight-high-dark: #635d88;
 
-  --color-text-dark: #e0def4;
-  --color-subtle-dark: #a6a2c2;
-  --color-muted-dark: #8e8aa8;
-  --color-love-dark: #eb6f92;
-  --color-gold-dark: #f6c177;
-  --color-rose-dark: #ea9a97;
-  --color-pine-dark: #58a6c7;
-  --color-foam-dark: #9ccfd8;
-  --color-iris-dark: #c4a7e7;
+  --color-text-dark: #f5f3ff;
+  --color-subtle-dark: #c4c0dc;
+  --color-muted-dark: #aba6c7;
+  --color-love-dark: #ff7a9f;
+  --color-gold-dark: #ffd089;
+  --color-rose-dark: #ffb0ac;
+  --color-pine-dark: #6bc4e8;
+  --color-foam-dark: #a9e2eb;
+  --color-iris-dark: #d4b8ff;
 }
 
 @layer base {

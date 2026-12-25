@@ -18,23 +18,38 @@ interface Props {
   title: string;
   description?: string;
   wide?: boolean;
+  type?: "website" | "article";
 }
 
 const {
   title,
-  description = "Personal blog of Hồ Quốc Thái (Thaiminh2022) — a software development student from Vietnam exploring 3D game dev, software engineering, and Traditional Chinese.",
+  description = "Blog and game dev portfolio of Hồ Quốc Thái (Thaiminh2022) — a third-year Software Development student at UIT (VNUHCM), Vietnam building 3D games in Godot, Bevy, and C++/DirectX.",
   wide = false,
+  type = "website",
 } = Astro.props;
 
 const pageTitle = title === "Home" ? "Thaiminh2022" : `${title} · Thaiminh2022`;
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://thaiminh2022.github.io",
+);
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:site_name" content="Thaiminh2022" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>

@@ -34,7 +34,7 @@ const olderPost =
 const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
-<MainLayout title={title} description={entry.data.description} wide={true}>
+<MainLayout title={title} description={entry.data.description} wide={true} type="article">
   <div
     id="reading-progress"
     aria-hidden="true"
@@ -46,8 +46,8 @@ const hasToc = headings.some((h) => h.depth >= 2 && h.depth <= 3);
     class:list={[
       "mx-auto grid grid-cols-1 gap-10",
       hasToc
-        ? "xl:grid-cols-[minmax(0,41rem)_15rem] xl:justify-center xl:gap-14"
-        : "max-w-[41rem]",
+        ? "xl:grid-cols-[minmax(0,39rem)_15rem] xl:justify-center xl:gap-14"
+        : "max-w-[39rem]",
     ]}
   >
     <div class="min-w-0">

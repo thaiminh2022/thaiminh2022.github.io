@@ -1,9 +1,7 @@
-import { blogSchema } from "./content/config"
-import {z} from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
-
-export {}
+export {};
 
 declare global {
-    type BlogData = z.infer<typeof blogSchema>
+  type BlogData = CollectionEntry<"blog">["data"];
 }

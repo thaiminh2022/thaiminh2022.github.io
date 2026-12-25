@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Fuse from "fuse.js";
 
 type Props = {
@@ -25,13 +25,13 @@ const searchOptions = {
 
 function SearchDialog(props: Props) {
     const [searchQuery, setSearchQuery] = useState("");
+    const fuse = useMemo(
+        () => new Fuse(props.searchLists, searchOptions),
+        [props.searchLists],
+    );
     const posts = useMemo(() => {
-        const fuse = new Fuse(props.searchLists, searchOptions);
-        const searchResults = fuse.search(searchQuery).map((r) => r.item);
-        console.log(searchResults);
-
-        return searchResults;
-    }, [searchQuery]);
+        return fuse.search(searchQuery).map((r) => r.item);
+    }, [fuse, searchQuery]);
 
     return (
         <dialog

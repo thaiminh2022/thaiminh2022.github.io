@@ -1,7 +1,8 @@
 ---
 import TableOfContent from "@components/Blog/TableOfContent.astro";
 import MainLayout from "./MainLayout.astro";
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
+import getReadingTime from "reading-time";
 import "@styles/blogStyles.css";
 import ScrollToTop from "@components/ScrollToTop.astro";
 
@@ -9,32 +10,31 @@ type Props = {
   title: string;
   entry: CollectionEntry<"blog">;
 };
-const props = Astro.props;
-const entry = props.entry;
+const { title, entry } = Astro.props;
 
-const { Content, headings, remarkPluginFrontmatter } = await entry.render();
-const date = entry.data.date.toLocaleDateString(undefined, {
+const { Content, headings } = await render(entry);
+const date = entry.data.date.toLocaleDateString("en-US", {
   dateStyle: "long",
 });
 
-const minuteReads = remarkPluginFrontmatter.minutesRead;
+const minuteReads = getReadingTime(entry.body ?? "").text;
 ---
 
-<MainLayout title={props.title}>
+<MainLayout title={title} description={entry.data.description}>
   <main class="flex flex-col justify-center gap-y-1">
     <section class="bg-overlay-light p-3 dark:bg-overlay-dark">
       <h1 class="text-3xl font-bold text-gold-light dark:text-gold-dark">
         {entry.data.title}
       </h1>
-      <p class="text-md font-semibold md:text-lg">{date} / {minuteReads}</p>
+      <p class="text-base font-semibold md:text-lg">{date} / {minuteReads}</p>
       <div
-        class="flex items-center gap-x-2 text-subtle-light dark:text-subtle-dark"
+        class="flex flex-wrap items-center gap-x-2 text-subtle-light dark:text-subtle-dark"
       >
-        <i class="bx bx-purchase-tag-alt text-md md:text-lg"></i>
+        <i class="bx bx-purchase-tag-alt text-base md:text-lg"></i>
         {
           entry.data.tags.map((tag) => (
             <a
-              class="text-md underline hover:underline md:no-underline"
+              class="text-base underline hover:underline md:no-underline"
               href={`/tags/${tag}`}
             >
               #{tag}{" "}
@@ -47,7 +47,14 @@ const minuteReads = remarkPluginFrontmatter.minutesRead;
     <TableOfContent headings={headings} />
 
     <article class="content bg-surface-light px-3 dark:bg-surface-dark">
-      <img src={entry.data.heroImage?.src} alt={entry.data.heroImage?.alt} />
+      {
+        entry.data.heroImage && (
+          <img
+            src={entry.data.heroImage.src}
+            alt={entry.data.heroImage.alt ?? ""}
+          />
+        )
+      }
       <Content />
     </article>
   </main>

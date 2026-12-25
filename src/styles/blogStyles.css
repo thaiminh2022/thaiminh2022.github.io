@@ -1,4 +1,4 @@
-@tailwind base;
+@reference "./tailwind.css";
 
 @layer base {
   .content h1 {
@@ -81,7 +81,20 @@
 .content pre {
   padding: 1rem;
   border-radius: 0.3rem;
-  margin: 0.5rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+}
+
+.content details {
+  @apply my-4 rounded-md border border-highlight-med-light bg-overlay-light p-3 dark:border-highlight-med-dark dark:bg-overlay-dark;
+}
+
+.content summary {
+  cursor: pointer;
+}
+
+.content img {
+  @apply my-3 rounded-md;
 }
 
 .content a,

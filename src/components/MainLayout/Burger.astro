@@ -1,36 +1,19 @@
 ---
-
+import Icon from "@components/Icon.astro";
 ---
 
 <button
   id="mainBurger"
   type="button"
-  name="Menu"
-  aria-label="Menu"
-  class="flex aspect-square h-9 w-9 items-center justify-center rounded-md p-2 text-2xl ring-zinc-400 transition-all hover:ring-2 md:hidden"
+  aria-label="Toggle navigation menu"
+  aria-expanded="false"
+  aria-controls="mobile-nav"
+  class="text-text-light hover:bg-overlay-light dark:text-text-dark dark:hover:bg-overlay-dark inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:hidden"
 >
-  <div id="openMenu" class="block">
-    <i class="bx bx-menu text-2xl"></i>
-  </div>
-  <div id="closeMenu" class="hidden">
-    <i class="bx bx-x text-2xl"></i>
-  </div>
+  <span id="openMenu" class="inline-flex">
+    <Icon name="menu" class="h-5 w-5" />
+  </span>
+  <span id="closeMenu" class="hidden">
+    <Icon name="x" class="h-5 w-5" />
+  </span>
 </button>
-
-<script>
-  const openMenu = document.querySelector("#openMenu");
-  const closeMenu = document.querySelector("#closeMenu");
-  const burger = document.querySelector("#mainBurger");
-
-  burger?.addEventListener("click", () => {
-    if (burger.classList.contains("expanded")) {
-      burger.classList.remove("expanded");
-      closeMenu?.classList.toggle("hidden");
-      openMenu?.classList.toggle("hidden");
-    } else {
-      burger.classList.add("expanded");
-      closeMenu?.classList.toggle("hidden");
-      openMenu?.classList.toggle("hidden");
-    }
-  });
-</script>

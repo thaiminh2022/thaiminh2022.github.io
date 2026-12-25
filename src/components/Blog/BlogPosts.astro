@@ -1,24 +1,100 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import getReadingTime from "reading-time";
+import Icon from "@components/Icon.astro";
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+interface Props {
+  posts?: CollectionEntry<"blog">[];
+  heading?: string;
+  showViewAll?: boolean;
+  limit?: number;
+}
+
+const {
+  posts: providedPosts,
+  heading,
+  showViewAll = false,
+  limit,
+} = Astro.props;
+
+const allPosts = providedPosts
+  ? [...providedPosts].sort(
+      (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+    )
+  : (await getCollection("blog")).sort(
+      (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+    );
+
+const displayPosts = limit ? allPosts.slice(0, limit) : allPosts;
+const TitleTag = heading ? "h3" : "h2";
 ---
 
-<h1 class="text-4xl font-bold text-rose-light dark:text-rose-dark">Posts</h1>
-
-<div class="flex flex-col gap-y-2 py-3 text-xl">
+<section class="flex flex-col gap-5">
   {
-    posts.map((p) => (
-      <a class="flex flex-col gap-x-5 md:flex-row" href={`/blog/${p.id}`}>
-        <p class="font-semibold italic text-subtle-light dark:text-subtle-dark">
-          {p.data.date.toLocaleDateString("en-US", {
-            dateStyle: "long",
-          })}
-        </p>
-        <p class="underline underline-offset-4">{p.data.title}</p>
-      </a>
-    ))
+    (heading || showViewAll) && (
+      <div class="border-highlight-med-light dark:border-highlight-med-dark flex items-baseline justify-between gap-4 border-b pb-3">
+        {heading && (
+          <h2 class="font-display text-text-light dark:text-text-dark text-2xl font-bold tracking-tight sm:text-3xl">
+            {heading}
+          </h2>
+        )}
+        {showViewAll && (
+          <a
+            href="/blog"
+            class="text-pine-light hover:text-love-light dark:text-foam-dark dark:hover:text-rose-dark inline-flex items-center gap-1 text-sm font-medium transition-colors"
+          >
+            <span>All posts</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    )
   }
-</div>
+
+  <ul class="divide-highlight-med-light dark:divide-highlight-med-dark flex flex-col divide-y">
+    {
+      displayPosts.map((p) => {
+        const readTime = getReadingTime(p.body ?? "").text;
+        const formattedDate = p.data.date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+        return (
+          <li class="py-6 first:pt-2 last:pb-2">
+            <article class="group flex flex-col gap-2">
+              <div class="text-subtle-light dark:text-subtle-dark flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tabular-nums">
+                <time datetime={p.data.date.toISOString()}>
+                  {formattedDate}
+                </time>
+                <span aria-hidden="true">·</span>
+                <span>{readTime}</span>
+              </div>
+              <TitleTag class="font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl">
+                <a
+                  href={`/blog/${p.id}`}
+                  class="text-text-light group-hover:text-pine-light dark:text-text-dark dark:group-hover:text-foam-dark transition-colors"
+                >
+                  {p.data.title}
+                </a>
+              </TitleTag>
+              <p class="text-subtle-light dark:text-subtle-dark max-w-[66ch] text-base leading-relaxed">
+                {p.data.description}
+              </p>
+              <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                {p.data.tags.map((tag) => (
+                  <a
+                    href={`/tags/${tag}`}
+                    class="bg-overlay-light text-iris-light hover:bg-highlight-med-light dark:bg-overlay-dark dark:text-iris-dark dark:hover:bg-highlight-med-dark rounded-md px-2 py-0.5 font-mono text-xs transition-colors"
+                  >
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

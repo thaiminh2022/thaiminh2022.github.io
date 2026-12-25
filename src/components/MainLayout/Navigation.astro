@@ -2,21 +2,26 @@
 import NavLinks from "./NavLinks.astro";
 ---
 
-<nav
-  id="navigation"
-  class="absolute top-10 -z-10 w-full flex-col bg-base-light bg-opacity-95 p-5 opacity-0 dark:bg-base-dark md:relative md:top-0 md:z-0 md:p-2 md:opacity-100"
->
-  <ul class="flex h-full w-full flex-col gap-x-5 md:flex-row">
-    <NavLinks />
+<nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden">
+  <ul
+    class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark mt-3 flex flex-col gap-1 rounded-xl border p-2 shadow-sm"
+  >
+    <NavLinks mobile={true} />
   </ul>
 </nav>
 
 <script>
-  const mainBurger = document.querySelector("button#mainBurger");
-  const nav = document.querySelector("#navigation");
+  const mainBurger = document.querySelector<HTMLButtonElement>("#mainBurger");
+  const mobileNav = document.querySelector<HTMLElement>("#mobile-nav");
+  const openIcon = document.querySelector("#openMenu");
+  const closeIcon = document.querySelector("#closeMenu");
+
   mainBurger?.addEventListener("click", () => {
-    nav?.classList.toggle("opacity-0");
-    nav?.classList.toggle("-z-10");
-    nav?.classList.toggle("z-10");
+    const isExpanded = mainBurger.getAttribute("aria-expanded") === "true";
+    const next = !isExpanded;
+    mainBurger.setAttribute("aria-expanded", String(next));
+    mobileNav?.classList.toggle("hidden", !next);
+    openIcon?.classList.toggle("hidden", next);
+    closeIcon?.classList.toggle("hidden", !next);
   });
 </script>

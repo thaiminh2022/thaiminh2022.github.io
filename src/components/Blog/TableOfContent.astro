@@ -1,43 +1,79 @@
 ---
 import type { MarkdownHeading } from "astro";
 
-type Props = {
+interface Props {
   headings: MarkdownHeading[];
-};
+  variant?: "desktop" | "mobile";
+}
 
-const { headings } = Astro.props;
+const { headings, variant = "desktop" } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
-<section class="bg-overlay-light p-3 dark:bg-overlay-dark">
-  <button
-    type="button"
-    id="TOC-btn"
-    class="flex w-fit flex-row flex-wrap items-center rounded hover:scale-105"
-  >
-    <p class="text-xl font-bold underline">
-      <span class="text-iris-light dark:text-iris-dark">#</span> Table of
-      content
-    </p>
-    <i class="bx bx-down-arrow-alt text-xl"></i>
-  </button>
+{
+  tocHeadings.length > 0 && variant === "desktop" && (
+    <nav aria-label="On this page" class="flex flex-col gap-3">
+      <p class="text-muted-light dark:text-muted-dark font-mono text-xs font-semibold tracking-wider uppercase">
+        On this page
+      </p>
+      <ul
+        id="desktop-toc-list"
+        class="border-highlight-med-light dark:border-highlight-med-dark flex flex-col gap-1 border-l pl-3.5 text-sm"
+      >
+        {tocHeadings.map((h) => (
+          <li>
+            <a
+              href={`#${h.slug}`}
+              data-toc-slug={h.slug}
+              class:list={[
+                "toc-link text-subtle-light hover:text-text-light dark:text-subtle-dark dark:hover:text-text-dark block py-1 leading-snug transition-colors",
+                h.depth === 3 ? "pl-3 text-[13px]" : "font-medium",
+              ]}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
 
-  <ul id="heading" class="hidden">
-    {
-      headings.map((h) => (
-        <li style={`margin-left:${(h.depth - 1) * 2}em`}>
-          <a href={"#" + h.slug} class="text-xl hover:underline">
-            {h.depth < 3 ? `# ${h.text}` : h.text}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</section>
+{
+  tocHeadings.length > 0 && variant === "mobile" && (
+    <details class="border-highlight-med-light bg-surface-light dark:border-highlight-med-dark dark:bg-surface-dark rounded-xl border xl:hidden">
+      <summary class="text-text-light dark:text-text-dark flex cursor-pointer items-center justify-between px-4 py-3 font-mono text-xs font-semibold tracking-wider uppercase select-none">
+        <span>On this page</span>
+        <span aria-hidden="true" class="text-subtle-light dark:text-subtle-dark">
+          {tocHeadings.length} sections
+        </span>
+      </summary>
+      <ul class="border-highlight-med-light dark:border-highlight-med-dark flex flex-col gap-1 border-t px-4 py-3 text-sm">
+        {tocHeadings.map((h) => (
+          <li>
+            <a
+              href={`#${h.slug}`}
+              class:list={[
+                "text-subtle-light hover:text-pine-light dark:text-subtle-dark dark:hover:text-foam-dark block py-1 transition-colors",
+                h.depth === 3 ? "pl-4 text-[13px]" : "font-medium",
+              ]}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
 
-<script>
-  const tocButton = document.querySelector("#TOC-btn");
-  const headings = document.querySelector("#heading");
-  tocButton?.addEventListener("click", function () {
-    headings?.classList.toggle("hidden");
-  });
-</script>
+<style>
+  .toc-link[data-active="true"] {
+    color: var(--color-love-light);
+    font-weight: 600;
+  }
+
+  :global(.dark) .toc-link[data-active="true"] {
+    color: var(--color-rose-dark);
+  }
+</style>

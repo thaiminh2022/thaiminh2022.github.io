@@ -1,19 +1,18 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+import BlogPosts from "@components/Blog/BlogPosts.astro";
+import Icon from "@components/Icon.astro";
 import { getCollection } from "astro:content";
 import type { InferGetStaticParamsType, InferGetStaticPropsType } from "astro";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("blog");
-
-  const uniqueTags = [...new Set(blogEntries.map((b) => b.data.tags).flat())];
+  const uniqueTags = [...new Set(blogEntries.flatMap((b) => b.data.tags))];
 
   return uniqueTags.map((tag) => {
     const posts = blogEntries
-      .filter(
-        (p) =>
-          p.data.tags.findIndex((t) => t.toLowerCase() == tag.toLowerCase()) >=
-          0,
+      .filter((p) =>
+        p.data.tags.some((t) => t.toLowerCase() === tag.toLowerCase()),
       )
       .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     return {
@@ -30,26 +29,25 @@ const { posts } = Astro.props as Props;
 const { slug: tag } = Astro.params as Params;
 ---
 
-<MainLayout title={`${tag} tag`}>
-  <div class="flex flex-row gap-x-3 align-middle">
-    <i class="bx bx-purchase-tag-alt text-3xl"></i>
-    <div class="text-2xl font-bold">
-      <a href="/tags" class="underline">Tag:</a>
-      <span> #{tag}</span>
-    </div>
-  </div>
-  <div class="flex flex-col gap-y-2 py-3 text-xl">
-    {
-      posts.map((p) => (
-        <a class="flex flex-col gap-x-5 md:flex-row" href={`/blog/${p.id}`}>
-          <p class="italic text-subtle-light dark:text-subtle-dark">
-            {p.data.date.toLocaleDateString("en-US", {
-              dateStyle: "long",
-            })}
-          </p>
-          <p class="underline underline-offset-4">{p.data.title}</p>
-        </a>
-      ))
-    }
+<MainLayout title={`#${tag}`}>
+  <div class="flex flex-col gap-8 py-2 sm:py-4">
+    <header class="border-highlight-med-light dark:border-highlight-med-dark border-b pb-6">
+      <a
+        href="/tags"
+        class="text-subtle-light hover:text-pine-light dark:text-subtle-dark dark:hover:text-foam-dark mb-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+      >
+        <Icon name="arrow-left" class="h-4 w-4" />
+        <span>All tags</span>
+      </a>
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h1 class="font-display text-text-light dark:text-text-dark text-4xl font-extrabold tracking-tight">
+          <span class="text-iris-light dark:text-iris-dark">#</span>{tag}
+        </h1>
+        <span class="text-subtle-light dark:text-subtle-dark font-mono text-sm tabular-nums">
+          {posts.length} {posts.length === 1 ? "post" : "posts"}
+        </span>
+      </div>
+    </header>
+    <BlogPosts posts={posts} />
   </div>
 </MainLayout>

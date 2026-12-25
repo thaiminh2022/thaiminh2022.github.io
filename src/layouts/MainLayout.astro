@@ -1,17 +1,32 @@
 ---
+import "@fontsource/bricolage-grotesque/600.css";
+import "@fontsource/bricolage-grotesque/700.css";
+import "@fontsource/bricolage-grotesque/800.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
 import Footer from "@components/MainLayout/Footer.astro";
 import Header from "@components/MainLayout/Header.astro";
-import "@styles/utils.css";
 import "@styles/tailwind.css";
+
 interface Props {
   title: string;
   description?: string;
+  wide?: boolean;
 }
 
 const {
   title,
   description = "Personal blog of Hồ Quốc Thái (Thaiminh2022) — a software development student from Vietnam exploring 3D game dev, software engineering, and Traditional Chinese.",
+  wide = false,
 } = Astro.props;
+
+const pageTitle = title === "Home" ? "Thaiminh2022" : `${title} · Thaiminh2022`;
 ---
 
 <!doctype html>
@@ -19,20 +34,44 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-      rel="stylesheet"
-    />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          const isDark = saved ? saved === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          // ignore storage errors
+        }
+      })();
+    </script>
   </head>
-    <body
-        class="mx-auto flex min-h-screen max-w-4xl flex-col bg-base-light px-8 pt-16 font-mono selection:bg-highlight-med-light dark:bg-base-dark dark:text-text-dark selection:dark:bg-highlight-med-dark"
+  <body
+    class="bg-base-light text-text-light dark:bg-base-dark dark:text-text-dark flex min-h-screen flex-col font-sans"
+  >
+    <a
+      href="#main-content"
+      class="bg-surface-light text-pine-light border-highlight-med-light dark:bg-surface-dark dark:text-foam-dark dark:border-highlight-med-dark fixed top-3 left-3 z-50 -translate-y-20 rounded-lg border px-4 py-2 text-sm font-semibold opacity-0 shadow-sm transition-transform duration-150 focus:translate-y-0 focus:opacity-100"
     >
-        <Header />
-        <slot />
-        <Footer />
-    </body>
+      Skip to content
+    </a>
+    <Header wide={wide} />
+    <main
+      id="main-content"
+      class:list={[
+        "mx-auto w-full flex-1 px-5 py-8 sm:px-8 sm:py-10",
+        wide ? "max-w-6xl" : "max-w-4xl",
+      ]}
+    >
+      <slot />
+    </main>
+    <Footer wide={wide} />
+  </body>
 </html>

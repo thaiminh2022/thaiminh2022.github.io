@@ -9,4 +9,12 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: "rose-pine-dawn",
+        dark: "rose-pine-moon",
+      },
+    },
+  },
 });

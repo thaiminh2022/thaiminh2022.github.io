@@ -95,9 +95,16 @@ func _add_underwater_bank(
 
 ## Step 2: Turning the ocean into radioactive dish soap (and then into actual water)
 
-Next up was writing a stylized water shader (`nodes/map/water_shader.gdshader`). I wanted something bright and readable from high up on the island: animated wave bands, turquoise shallows fading into deeper blue, shoreline foam pulsing against the cliffs, and a horizon fade so the 4000×4000 plane doesn't end in a harsh rectangle.
+Next up was the water shader (`nodes/map/water_shader.gdshader`). I wanted something bright and readable from high up on the island: animated wave bands, turquoise shallows fading into deeper blue, shoreline foam pulsing against the cliffs, and a horizon fade so the 4000×4000 plane doesn't end in a harsh rectangle.
 
-Of course, before tuning any shader to look nice, you are legally obligated to crank every foam and shimmer uniform to max just to see what happens.
+Naturally, getting there took the classic solo-dev detour:
+
+1. I started by trying to write the entire water shader myself from scratch.
+2. Then I humbled myself and grabbed [Stylized Procedural Water (Zero Textures, Waves, Foam)](https://godotshaders.com/shader/stylized-procedural-water-zero-textures-waves-foam/) from GodotShaders.
+3. Then I tried [Cartoon 3D Water](https://godotshaders.com/shader/cartoon-3d-water/) — loved the stepped stylized look, except it didn't check where the water actually touches geometry, so the ocean met the cliffs with zero shoreline foam.
+4. So I Frankenstein-merged my own depth-buffer shoreline foam logic into Cartoon 3D Water, swapped its dark ink outlines for luminous caustic shimmer lines, and layered on Fresnel sky reflections and a horizon fade.
+
+Of course, before tuning any of those merged uniforms to look nice, you are legally obligated to crank every foam and shimmer knob to max just to see what happens.
 
 ![Ocean completely blown out into glowing white dish soap foam](../../assets/cauldron-master-devlog-3/02_dish_soap_ocean.png)
 *I asked for shoreline foam and received a nuclear bubble bath.*

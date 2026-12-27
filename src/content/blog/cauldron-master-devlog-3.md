@@ -1,32 +1,28 @@
 ---
-title: "Cauldron Master — Devlog #3: I Flooded My Own Map, Made Dish Soap, and Gave the Ocean Teeth"
+title: "Cauldron Master — Devlog #3: Draining the Ocean and Frankenstein-ing a Water Shader"
 date: 2026-12-27
-description: "Surrounding a floating dirt slab with a 4000×4000 stylized ocean, accidentally turning the sea into glowing bubble bath, and teaching the abyss to instant-kill bunny-hoppers."
+description: "Giving a floating dirt slab a seabed and a flared underwater bank, then walking through three water shaders before merging Cartoon 3D Water with depth-based shoreline foam."
 author: Thaiminh2022
 tags: ["godot", "devlog", "shaders", "water", "procedural-generation", "gamedev"]
 ---
 
-Last time I gave the player the ability to bunny-hop at 18 m/s across a procedural arena. Naturally, the very first thing I did was miss a ramp and launch myself off the edge of the map into an infinite grey void.
-
-Turns out a floating chunk of grass and cobblestone feels less like a fantasy arena and more like a diorama someone dropped in a void. So I decided to surround it with an ocean.
+A floating chunk of grass and cobblestone feels less like a fantasy arena and more like a diorama someone dropped in a grey void. So this time I surrounded the map with a `4000×4000` ocean — and spent most of my time figuring out what goes *under* the water and which shader actually looks right on top of it.
 
 ---
 
-## Step 1: Flooding the map (and turning a slab into an island)
+## Step 1: Draining the ocean to see the seabed and underwater bank
 
-The setup sounded simple enough: drop a giant `4000×4000` `WaterMesh` plane at `sea_level`, put a flat `SeabedMesh` underneath it at `sea_level - seabed_depth`, and let `Map._setup_ocean()` center both planes on the generated grid so the playfield actually reads as an island.
+Before worrying about shaders, there's a boring geometry problem: if the map's outer cliffs drop straight down into nothing, any water shader that checks scene depth jumps from `0` to `∞` in a single pixel. That leaves you with zero shallow turquoise gradient and zero gradual shoreline foam.
 
-Then I got curious what happens when you crank `sea_level` up to `9.5`.
+So I added two pieces of underwater geometry:
 
-![Entire arena flooded with only a few plateau islands poking out](../../assets/cauldron-master-devlog-3/01_flooded_island.png)
-*Congratulations, I accidentally built a luxury rooftop infinity pool.*
+- A flat `4000×4000` **`SeabedMesh`** textured with dirt, sitting underneath the ocean at `sea_level - seabed_depth` and centered dynamically by `Map._setup_ocean()`.
+- A sloped **underwater bank** (`MapMeshBuilder._add_underwater_bank()`) flaring outward by `28.0` units around all four sides of the map down to the seabed.
 
-It was funny for ten seconds, and then I noticed an actual geometry problem hiding underneath the surface: the outer cliffs of the map dropped straight down to nothing. Without a gentle slope below the waterline, the water shader's depth check would jump from 0 to infinity in one pixel — zero shallow turquoise gradient, zero gradual shoreline foam.
+Here's what the map looks like with `WaterMesh` hidden so you can actually see the `SeabedMesh` and the flared bank sloping down from the cobblestone cliffs:
 
-So `MapMeshBuilder._add_underwater_bank()` builds a sloped skirt around all four sides of the map, flaring outward by `28.0` units down to the seabed. Now the outer walls sit comfortably below the waves and the shoreline has actual underwater geometry to blend against.
-
-![Clean overview of the procedural island surrounded by stylized ocean](../../assets/cauldron-master-devlog-3/03_island_in_ocean.png)
-*Dialing sea_level back down to -0.5 turned the infinity pool into an actual island.*
+![Drained ocean showing the dirt SeabedMesh and the 28-unit flared underwater bank sloping down from the cliffs](../../assets/cauldron-master-devlog-3/01_seabed_and_underwater_bank.png)
+*Drained the whole ocean just to prove the seabed and the 28-unit underwater bank actually exist. (Yes, the triplanar grass shader still thinks the underwater slope is a lawn.)*
 
 <details>
 <summary><strong>For the map-gen nerds: <code>_setup_ocean()</code> and <code>_add_underwater_bank()</code></strong></summary>
@@ -93,38 +89,47 @@ func _add_underwater_bank(
 
 ---
 
-## Step 2: Turning the ocean into radioactive dish soap (and then into actual water)
+## Step 2: Three water shaders from the exact same cliff
 
-Next up was the water shader (`nodes/map/water_shader.gdshader`). I wanted something bright and readable from high up on the island: animated wave bands, turquoise shallows fading into deeper blue, shoreline foam pulsing against the cliffs, and a horizon fade so the 4000×4000 plane doesn't end in a harsh rectangle.
+With the underwater bank in place, I needed a water shader (`nodes/map/water_shader.gdshader`) that actually matched the chunky PSX grass and cobblestone cliffs. All three comparison shots below are taken from the **exact same camera angle** so you can see how each step changed the look.
 
-Naturally, getting there took the classic solo-dev detour:
+### Attempt 1 & 2: Writing it myself, then Stylized Procedural Water
 
-1. I started by trying to write the entire water shader myself from scratch.
-2. Then I humbled myself and grabbed [Stylized Procedural Water (Zero Textures, Waves, Foam)](https://godotshaders.com/shader/stylized-procedural-water-zero-textures-waves-foam/) from GodotShaders.
-3. Then I tried [Cartoon 3D Water](https://godotshaders.com/shader/cartoon-3d-water/) — loved the stepped stylized look, except it didn't check where the water actually touches geometry, so the ocean met the cliffs with zero shoreline foam.
-4. So I Frankenstein-merged my own depth-buffer shoreline foam logic into Cartoon 3D Water, swapped its dark ink outlines for luminous caustic shimmer lines, and layered on Fresnel sky reflections and a horizon fade.
+I started by trying to write the whole water shader from scratch. After wrestling with it for a bit, I humbled myself and tried [Stylized Procedural Water (Zero Textures, Waves, Foam)](https://godotshaders.com/shader/stylized-procedural-water-zero-textures-waves-foam/) from GodotShaders.
 
-Of course, before tuning any of those merged uniforms to look nice, you are legally obligated to crank every foam and shimmer knob to max just to see what happens.
+It's a clean zero-texture shader — smooth layered noise waves, soft shallow-to-deep color blending, and a glossy Fresnel sheen. The catch for this game is that it looks a little too *soft and cloudy* right next to crisp, flat-shaded cobblestone cliffs:
 
-![Ocean completely blown out into glowing white dish soap foam](../../assets/cauldron-master-devlog-3/02_dish_soap_ocean.png)
-*I asked for shoreline foam and received a nuclear bubble bath.*
+![Smooth procedural teal water meeting the cobblestone cliff with no sharp bands or shoreline wrap](../../assets/cauldron-master-devlog-3/02_shader_stylized_procedural.png)
+*Smooth, zero-texture procedural water — nice on its own, a little too misty next to chunky PSX cliffs.*
 
-Once my retinas recovered, I dialed the values back to something humans can look at:
+### Attempt 3: Cartoon 3D Water (great bands, no shoreline)
 
-- **Dual-octave 3D simplex noise waves** with finite-difference normals so specular highlights and sky reflections ripple across the surface.
-- **Depth-buffer blending** comparing the water surface against the geometry behind it (that flared underwater bank paying off immediately) for smooth shallow-to-deep color and alpha.
-- **Luminous caustic shimmer lines** along stepped wave ridges instead of harsh dark ink outlines.
-- **Fresnel sky reflection** so grazing angles catch a liquid sheen.
-- **Pulsing shoreline foam** wrapping around the cliff base with a subtle emissive lift so it reads even from the top of the mountain.
-- **Distance & horizon fade** blending distant detail down and melting the outer edge smoothly into the sky.
+Next I tried [Cartoon 3D Water](https://godotshaders.com/shader/cartoon-3d-water/) from GodotShaders. Instantly closer to the vibe I wanted: crisp stepped 3D simplex noise bands that play way nicer with low-poly cliffs.
 
-![Close-up of the cobblestone cliff edge meeting pulsing shoreline foam and caustic shimmer lines](../../assets/cauldron-master-devlog-3/04_shoreline_foam_and_shimmer.png)
-*Much better. You can actually tell it's water instead of someone's spilled laundry detergent.*
+The problem was right at the water's edge — Cartoon 3D Water doesn't check where it touches geometry, so there's no depth-based shoreline foam wrapping around the island, and the dark ink outlines felt way too heavy across an entire ocean:
+
+![Stepped cel-shaded blue cartoon water with dark black ink outlines and no shoreline foam](../../assets/cauldron-master-devlog-3/03_shader_cartoon_no_shoreline.png)
+*Stepped Cartoon 3D Water style with dark ink outlines — awesome bands, but the water just slices straight into the cliff with no shoreline.*
+
+### Today's merged shader: Cartoon 3D Water + my own shoreline foam
+
+Instead of starting over a fourth time, I Frankenstein-merged the pieces I liked into `nodes/map/water_shader.gdshader`:
+
+- **Kept from Cartoon 3D Water:** dual-octave 3D simplex noise (`snoise`) quantized with `getDepth(n, steps)` for crisp stylized wave bands.
+- **Merged in from my own shader:** scene depth-buffer checks (`water_depth` and `view_gap`) feeding an exponential shallow-to-deep turquoise gradient over the 28-unit underwater bank, plus pulsing animated **shoreline foam** with a subtle emissive lift so it stays readable from high up.
+- **Swapped the dark outlines:** replaced heavy black ink lines with thin, bright **caustic shimmer lines** along stepped wave ridges.
+- **Liquid finish:** added finite-difference normals so specular light ripples across the surface, Fresnel sky reflections at grazing angles, and distance/horizon fade so the `4000×4000` plane melts smoothly into the sky.
+
+![Merged water shader from the same angle showing turquoise shallow gradient, pulsing white shoreline foam, and luminous caustic shimmer lines](../../assets/cauldron-master-devlog-3/04_merged_shoreline_closeup.png)
+*Same cliff, same camera angle: depth-based turquoise shallows, pulsing shoreline foam, and bright shimmer lines instead of black ink.*
+
+And pulled back to show the full island:
+
+![Wide overview of the procedural island surrounded by the merged stylized ocean fading into the sky horizon](../../assets/cauldron-master-devlog-3/05_island_ocean_overview.png)
+*From floating dirt slab to an actual island surrounded by water fading into the horizon.*
 
 <details>
-<summary><strong>For the shader nerds: depth fade, caustic shimmer, and shoreline foam</strong></summary>
-
-Here's the core fragment logic from `nodes/map/water_shader.gdshader`:
+<summary><strong>For the shader nerds: the merged fragment logic (<code>nodes/map/water_shader.gdshader</code>)</strong></summary>
 
 ```glsl
 	// Scene depth behind the water surface.
@@ -143,7 +148,7 @@ Here's the core fragment logic from `nodes/map/water_shader.gdshader`:
 	vec3 col = mix(color_shallow.rgb, color_deep.rgb, color_t);
 	float alpha = mix(color_shallow.a, color_deep.a, depth01);
 
-	// Luminous caustic/shimmer ridge lines (watery highlight instead of black ink).
+	// Luminous caustic/shimmer ridge lines (replaces Cartoon 3D Water's dark ink outlines).
 	if (shimmer_lines_enabled && detail_fade > 0.01) {
 		float delta = shimmer_thickness;
 		float n_up    = getDepth(getNoise(xz + vec2(0.0,  delta), t), steps);
@@ -162,7 +167,7 @@ Here's the core fragment logic from `nodes/map/water_shader.gdshader`:
 	col = mix(col, reflection_color.rgb, fresnel * reflection_strength);
 	alpha = mix(alpha, 1.0, fresnel * 0.45);
 
-	// Bold shoreline foam wrapping around cliffs and objects (visible even from atop the island).
+	// Bold shoreline foam wrapping around cliffs and objects.
 	float shore_noise = snoise(vec3(xz * 0.25, t * 0.55)) * 0.5 + 0.5;
 	float surge = sin(t * shore_wave_speed + shore_noise * TAU) * shore_wave_amplitude;
 	float d_shore = edge_dist + surge;
@@ -180,49 +185,6 @@ Here's the core fragment logic from `nodes/map/water_shader.gdshader`:
 	// Blend distant ocean smoothly into the sky horizon.
 	col = mix(col, horizon_color.rgb, horizon_fade);
 	alpha = mix(alpha, 1.0, horizon_fade);
-```
-
-</details>
-
----
-
-## Step 3: Naming my physics layers and giving the ocean teeth
-
-With the island looking like an island, there was still one tiny flaw: you could bunny-hop straight off the cliff into the water and just keep falling forever like a cartoon character who forgot to look down.
-
-Before wiring up a kill zone, I finally stopped memorizing collision layer numbers and named all five 3D physics layers in `project.godot`:
-
-- Layer 1: `world`
-- Layer 2: `player`
-- Layer 3: `hurts_player`
-- Layer 4: `enemy`
-- Layer 5: `hurts_enemy`
-
-Then I added a tiny `KillZone` scene extending `Hitbox` (sitting on `hurts_player` so the player's `Hurtbox` catches it automatically) and updated `PlayerState.take_damage()` to skip the usual hit-point decrement and call `kill()` immediately whenever the incoming hitbox is a `KillZone`.
-
-![The player capsule standing at the edge of the grassy cliff staring out over the ocean](../../assets/cauldron-master-devlog-3/05_player_at_cliff_edge.png)
-*One wrong bhop away from discovering whether the water is decorative or fatal.*
-
-<details>
-<summary><strong>For the combat/FSM nerds: <code>KillZone</code> and <code>PlayerState.take_damage()</code></strong></summary>
-
-`nodes/shared/combat/kill_zone.gd` is literally two lines long because `Hitbox` and `Hurtbox` already do the heavy lifting:
-
-```gdscript
-class_name KillZone
-extends Hitbox
-```
-
-And `nodes/player/states/player_state.gd` checks `hitbox is KillZone` to trigger an instant kill regardless of remaining hits:
-
-```gdscript
-func take_damage(hitbox: Hitbox) -> bool:
-	if _character_stats.current_hit <= 1 or hitbox is KillZone:
-		kill()
-		return true
-	_character_stats.damage()
-	_model.change_state("take_damage")
-	return true
 ```
 
 </details>
